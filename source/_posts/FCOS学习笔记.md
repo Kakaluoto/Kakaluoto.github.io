@@ -3,7 +3,7 @@ title: 【目标检测】FCOS学习笔记
 date: 2022-12-17
 tags: [机器学习,目标检测,论文]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171649832.webp
-mathjax: true
+
 ---
 # FCOS 学习笔记
 

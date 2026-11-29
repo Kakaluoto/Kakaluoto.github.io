@@ -3,7 +3,7 @@ title: 【算法】Topk问题
 date: 2023-5-11
 tags: [算法]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/20190510.jpg
-mathjax: true
+
 ---
 # TopK问题
 

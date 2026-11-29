@@ -3,7 +3,7 @@ title: 【数据结构】基于PyQt5的Huffman编解码系统
 date: 2020-7-4
 tags: [数据结构,Qt,Python]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172024111.webp
-mathjax: true
+
 ---
 
  最近布置的作业要整个编码压缩译码解压缩系统，唉真是难啊，临时花了几天看PyQt5，踩了无数坑，终于算是弄完了。

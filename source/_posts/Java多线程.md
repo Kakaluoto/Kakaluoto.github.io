@@ -3,7 +3,7 @@ title: 【Java】Java多线程
 date: 2023-3-29
 tags: [Java,多线程]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_03_27_2.webp
-mathjax: true
+
 ---
 # Java多线程
 ## 1. 创建线程

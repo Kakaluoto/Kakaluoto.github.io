@@ -3,7 +3,7 @@ title: 【Redis】Redis 极简入门课件
 date: 2023-7-11
 tags: [Redis,数据库,Java]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_03_13_2.webp
-mathjax: true
+
 ---
 
 # Redis 极简入门课件

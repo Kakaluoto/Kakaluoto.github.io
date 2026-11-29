@@ -3,7 +3,7 @@ title: 【数据库】数据库杂记(一)之JDBC
 date: 2023-6-7
 tags: [数据库,MySQL,Java]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2022_06_01_10.webp
-mathjax: true
+
 ---
 # 数据库杂记(一)之JDBC
 

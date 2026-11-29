@@ -31,7 +31,10 @@ archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
+# 第三方库原样拷贝，不参与 Hexo 的模板渲染
 skip_render:
+  - 'libs/**'
+  - '**/libs/**'
 
 # Writing
 new_post_name: :title.md # File name of new posts

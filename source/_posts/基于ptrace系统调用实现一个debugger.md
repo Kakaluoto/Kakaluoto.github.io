@@ -3,7 +3,7 @@ title: 【Linux】基于ptrace系统调用实现一个debugger
 date: 2022-2-22
 tags: [Linux,C++]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172023986.webp
-mathjax: true
+
 ---
 # 基于ptrace的debugger设计
 ## 1. 程序的设计思路
