@@ -11,7 +11,7 @@
 <meta property="article:author" content="kakaluoto">
 <meta property="article:tag" content="网络">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/16631.webp"><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2023/01/04/%E4%BD%BF%E7%94%A8Frp%20+%20VNC%E9%85%8D%E7%BD%AE%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2%E6%9D%82%E8%AE%B0/"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/16631.webp"><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2023/01/04/%E4%BD%BF%E7%94%A8Frp%20+%20VNC%E9%85%8D%E7%BD%AE%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2%E6%9D%82%E8%AE%B0/"><link rel="preconnect" href="https://api.injahow.cn" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
   root: '/',
   algolia: undefined,
   localSearch: {"path":"search.xml","languages":{"hits_empty":"We didn't find any results for the search: ${query}"}},
@@ -300,7 +300,29 @@ if ('Valine' === 'Valine' || !false) {
   function loadOtherComment () {
     loadValine()
   }
-}</script></div><script src="/js/szgotop.js"></script><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-lrcType="0"> </div><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><script src="/libs/pjax/pjax.min.js"></script><script>let pjaxSelectors = [
+}</script></div><script src="/js/szgotop.js"></script><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"> </div><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script>window.meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><script>(function () {
+  var apis = [
+    'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r',
+    'https://meting.mikus.ink/api?server=:server&type=:type&id=:id&r=:r',
+    'https://meting.elysium-stack.cn/api?server=:server&type=:type&id=:id&r=:r'
+  ];
+  var index = 0;
+
+  function hasPlayer () {
+    var el = document.querySelector('.aplayer');
+    return !!(el && el.querySelector('.aplayer-body'));
+  }
+
+  function retry () {
+    if (hasPlayer() || index >= apis.length - 1) return;
+    index += 1;
+    window.meting_api = apis[index];
+    if (typeof window.loadMeting === 'function') window.loadMeting();
+  }
+
+  window.addEventListener('load', function () { setTimeout(retry, 5000); });
+  setTimeout(retry, 15000);
+})();</script><script src="/libs/pjax/pjax.min.js"></script><script>let pjaxSelectors = [
   'title',
   '#config-diff',
   '#body-wrap',
@@ -314,7 +336,7 @@ if (false) {
 }
 
 var pjax = new Pjax({
-  elements: 'a:not([target="_blank"])',
+  elements: 'a:not([target="_blank"]):not([href="/about/"])',
   selectors: pjaxSelectors,
   cacheBust: false,
   analytics: false,
