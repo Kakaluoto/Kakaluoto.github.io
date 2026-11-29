@@ -1,7 +1,7 @@
 ---
 title: 【爬虫】使用baiduspider实现一个异步爬虫
 date: 2022-5-14
-tags: [python,爬虫]
+tags: [Python,爬虫]
 cover: https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171656832.webp
 mathjax: true
 ---

@@ -13,7 +13,10 @@ timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://kakaluoto.xyz
+## 注意：本仓库 Kakaluoto.github.io 是「用户主页」，站点位于域名根目录，
+## url 不能带 /project（否则所有 css/js 会变成 /project/xxx 而 404）。
+## 只有「项目主页」https://username.github.io/仓库名 才需要带路径。
+url: https://kakaluoto.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -90,7 +93,9 @@ pagination_dir: page
 
 # Include / Exclude file(s)
 ## include:/exclude: options only apply to the 'source/' folder
+## 让 source/.nojekyll 被复制到 public/，避免 GitHub Pages 用 Jekyll 处理站点
 include:
+  - .nojekyll
 exclude:
 ignore:
 
@@ -122,16 +127,16 @@ aplayer:
   #externalLink: http://xxx/aplayer.min.js       # 老版本参数，功能与参数 cdn 相同meting: true
 
 live2d:
-	enable: true
-	scriptFrom: local
-	model: 
-		use: live2d-widget-model-hibiki #模型选择
-	display: 
-		position: right  #模型位置
-		width: 150       #模型宽度
-		height: 300      #模型高度
-	mobile: 
-		show: false      #是否在手机端显示
+  enable: true
+  scriptFrom: local
+  model:
+    use: live2d-widget-model-hibiki #模型选择
+  display:
+    position: right  #模型位置
+    width: 150       #模型宽度
+    height: 300      #模型高度
+  mobile:
+    show: false      #是否在手机端显示
 
 
 # electric_clock
