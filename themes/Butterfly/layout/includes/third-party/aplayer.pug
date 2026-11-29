@@ -1,3 +1,31 @@
+//- 默认的 api.i-meto.com 已停止服务，MetingJS 会一直等到超时，表现为“播放器加载不出来”。
+//- 这里改用可用的公共 Meting API，并在超时后自动切换备用地址。
+script.
+  window.meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';
 link(rel='stylesheet' href=url_for(theme.CDN.aplayer_css) media="print" onload="this.media='all'")
 script(src=url_for(theme.CDN.aplayer_js) defer)
 script(src=url_for(theme.CDN.meting_js) defer)
+script.
+  (function () {
+    var apis = [
+      'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r',
+      'https://meting.mikus.ink/api?server=:server&type=:type&id=:id&r=:r',
+      'https://meting.elysium-stack.cn/api?server=:server&type=:type&id=:id&r=:r'
+    ];
+    var index = 0;
+
+    function hasPlayer () {
+      var el = document.querySelector('.aplayer');
+      return !!(el && el.querySelector('.aplayer-body'));
+    }
+
+    function retry () {
+      if (hasPlayer() || index >= apis.length - 1) return;
+      index += 1;
+      window.meting_api = apis[index];
+      if (typeof window.loadMeting === 'function') window.loadMeting();
+    }
+
+    window.addEventListener('load', function () { setTimeout(retry, 5000); });
+    setTimeout(retry, 15000);
+  })();

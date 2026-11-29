@@ -801,8 +801,8 @@ note:
 pjax:
   enable: true
   exclude:
-    # - xxxx
-    # - xxxx
+    # 关于页里是一个独立的 Phaser 页面，pjax 替换内容时不会执行它的脚本
+    - /about/
 
 # Inject the css and script (aplayer/meting)
 aplayerInject:
@@ -869,7 +869,7 @@ inject:
     - <script src="/js/szgotop.js"></script>
 
     - <div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div>
-    - <div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-lrcType="0"> </div>
+    - <div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"> </div>
 
 
 # CDN

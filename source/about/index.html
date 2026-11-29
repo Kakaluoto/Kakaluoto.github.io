@@ -39,9 +39,22 @@
         });
     </script>
     <script>
-        function moveCanvas(){
-            document.getElementById('catch-the-cat').firstChild.style.margin = '64.5px';
+        // 画布被 margin 移动后，Phaser 缓存的 canvasBounds 仍是旧位置，
+        // 指针坐标会整体偏移。移动画布后（以及窗口尺寸变化后）刷新一次。
+        function refreshInputBounds(){
+            if (window.game && window.game.scale && window.game.scale.refresh) {
+                window.game.scale.refresh();
+            }
         }
+
+        function moveCanvas(){
+            var canvas = document.querySelector('#catch-the-cat canvas');
+            if (canvas) canvas.style.margin = '64.5px';
+            refreshInputBounds();
+        }
+
+        window.addEventListener('load', refreshInputBounds);
+        window.addEventListener('resize', refreshInputBounds);
     </script>
 </body>
 </html>
