@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="zh-Hans" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【01】【C++】C++引用 | Kakaluoto's Blog</title><meta name="keywords" content="C++"><meta name="author" content="kakaluoto"><meta name="copyright" content="kakaluoto"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一. 基本用法1. 例子1使用引用改变值 1234567891011#include &lt;iostream&gt;#define LOG(x) std::cout&lt;&lt;x&lt;&lt;std::endlint main() &amp;#123;    int a &#x3D; 5;    int&amp; ref &#x3D; a;&#x2F;&#x2F;相当于创建了一个别名    ref &#x3D; 2;    LOG(a);">
+<!DOCTYPE html><html lang="zh-Hans" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>【01】【C++】C++引用 | Kakaluoto's Blog</title><meta name="author" content="kakaluoto"><meta name="copyright" content="kakaluoto"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一. 基本用法1. 例子1使用引用改变值 1234567891011#include &lt;iostream&gt;#define LOG(x) std::cout&lt;&lt;x&lt;&lt;std::endlint main() &#123;    int a &#x3D; 5;    int&amp; ref &#x3D; a;&#x2F;&#x2F;相当于创建了一个别名    ref &#x3D; 2;    LOG(a);">
 <meta property="og:type" content="article">
 <meta property="og:title" content="【01】【C++】C++引用">
 <meta property="og:url" content="https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/index.html">
 <meta property="og:site_name" content="Kakaluoto&#39;s Blog">
-<meta property="og:description" content="一. 基本用法1. 例子1使用引用改变值 1234567891011#include &lt;iostream&gt;#define LOG(x) std::cout&lt;&lt;x&lt;&lt;std::endlint main() &amp;#123;    int a &#x3D; 5;    int&amp; ref &#x3D; a;&#x2F;&#x2F;相当于创建了一个别名    ref &#x3D; 2;    LOG(a);">
+<meta property="og:description" content="一. 基本用法1. 例子1使用引用改变值 1234567891011#include &lt;iostream&gt;#define LOG(x) std::cout&lt;&lt;x&lt;&lt;std::endlint main() &#123;    int a &#x3D; 5;    int&amp; ref &#x3D; a;&#x2F;&#x2F;相当于创建了一个别名    ref &#x3D; 2;    LOG(a);">
 <meta property="og:locale">
 <meta property="og:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp">
 <meta property="article:published_time" content="2021-11-26T16:00:00.000Z">
@@ -11,25 +11,175 @@
 <meta property="article:author" content="kakaluoto">
 <meta property="article:tag" content="C++">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp"><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/"><link rel="preconnect" href="https://api.injahow.cn" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "【01】【C++】C++引用",
+  "url": "https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/",
+  "image": "https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp",
+  "datePublished": "2021-11-26T16:00:00.000Z",
+  "dateModified": "2026-11-29T08:57:03.072Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "kakaluoto",
+      "url": "https://kakaluoto.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/index.html"><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css"><link rel="stylesheet" href="/libs/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
   root: '/',
   algolia: undefined,
-  localSearch: {"path":"search.xml","languages":{"hits_empty":"We didn't find any results for the search: ${query}"}},
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
   translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
   copy: {
-    success: 'Copy successfully',
-    error: 'Copy error',
-    noSupport: 'The browser does not support'
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
   },
   relativeDate: {
     homepage: false,
     post: false
   },
   runtime: 'days',
-  date_suffix: {
-    just: 'Just',
+  dateSuffix: {
+    just: 'Just now',
     min: 'minutes ago',
     hour: 'hours ago',
     day: 'days ago',
@@ -38,116 +188,24 @@
   copyright: undefined,
   lightbox: 'fancybox',
   Snackbar: undefined,
-  source: {
-    jQuery: '/js/jquery.min.js',
-    justifiedGallery: {
-      js: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
-      css: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/css/justifiedGallery.min.css'
-    },
-    fancybox: {
-      js: '/libs/fancybox/jquery.fancybox.min.js',
-      css: '/libs/fancybox/jquery.fancybox.min.css'
-    }
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.1',
+    buttonText: 'Load More'
   },
   isPhotoFigcaption: false,
-  islazyload: false,
-  isanchor: false
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
   title: '【01】【C++】C++引用',
-  isPost: true,
-  isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-11-29 16:57:03'
-}</script><noscript><style type="text/css">
-  #nav {
-    opacity: 1
-  }
-  .justified-gallery img {
-    opacity: 1
-  }
-
-  #recent-posts time,
-  #post-meta time {
-    display: inline !important
-  }
-</style></noscript><script>(win=>{
-    win.saveToLocal = {
-      set: function setWithExpiry(key, value, ttl) {
-        if (ttl === 0) return
-        const now = new Date()
-        const expiryDay = ttl * 86400000
-        const item = {
-          value: value,
-          expiry: now.getTime() + expiryDay,
-        }
-        localStorage.setItem(key, JSON.stringify(item))
-      },
-
-      get: function getWithExpiry(key) {
-        const itemStr = localStorage.getItem(key)
-
-        if (!itemStr) {
-          return undefined
-        }
-        const item = JSON.parse(itemStr)
-        const now = new Date()
-
-        if (now.getTime() > item.expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return item.value
-      }
-    }
-  
-    win.getScript = url => new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = url
-      script.async = true
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    })
-  
-      win.activateDarkMode = function () {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = function () {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-          if (t === 'dark') activateDarkMode()
-          else if (t === 'light') activateLightMode()
-        
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-    const detectApple = () => {
-      if (GLOBAL_CONFIG_SITE.isHome && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-    document.addEventListener('pjax:complete', detectApple)})(window)</script><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/szgotop.css" /><div id="aplayer"></div><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">35</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">Tags</div><div class="length-num">33</div></a></div></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp')"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">Kakaluoto's Blog</a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">【01】【C++】C++引用</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2021-11-26T16:00:00.000Z" title="Created 2021-11-27 00:00:00">2021-11-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-29T08:57:03.072Z" title="Updated 2026-11-29 16:57:03">2026-11-29</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="【01】【C++】C++引用"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post View:</span><span id="busuanzi_value_page_pv"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="一-基本用法"><a href="#一-基本用法" class="headerlink" title="一. 基本用法"></a>一. 基本用法</h2><h3 id="1-例子1"><a href="#1-例子1" class="headerlink" title="1. 例子1"></a>1. 例子1</h3><p>使用引用改变值</p>
+  pageType: 'post'
+}</script><link rel="preconnect" href="https://api.injahow.cn" crossorigin="anonymous"><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/szgotop.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="/libs/clock/clock.min.css" /><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Kakaluoto's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">【01】【C++】C++引用</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">【01】【C++】C++引用</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2021-11-26T16:00:00.000Z" title="Created 2021-11-27 00:00:00">2021-11-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-29T08:57:03.072Z" title="Updated 2026-11-29 16:57:03">2026-11-29</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="一-基本用法"><a href="#一-基本用法" class="headerlink" title="一. 基本用法"></a>一. 基本用法</h2><h3 id="1-例子1"><a href="#1-例子1" class="headerlink" title="1. 例子1"></a>1. 例子1</h3><p>使用引用改变值</p>
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LOG(x) std::cout&lt;&lt;x&lt;&lt;std::endl</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> a = <span class="number">5</span>;</span><br><span class="line">    <span class="type">int</span>&amp; ref = a;<span class="comment">//相当于创建了一个别名</span></span><br><span class="line">    ref = <span class="number">2</span>;</span><br><span class="line">    <span class="built_in">LOG</span>(a);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>输出2</p>
 <p>需要注意的是，并不存在真正的引用类型的“变量”ref,ref只是a的一个引用，在编译过后也不会存在ref和a两个变量，ref只存在于源代码中。</p>
@@ -159,144 +217,145 @@
 <p>上述代码只是简单地将a的值更改为8，并没有将原本对a的引用改成对b的引用</p>
 <p>因此，引用声明的时候必须赋值。</p>
 <h3 id="2-与指针的异同"><a href="#2-与指针的异同" class="headerlink" title="2. 与指针的异同"></a>2. 与指针的异同</h3><p>引用能做的指针都能做，指针比引用更为强大，且指针是实际存在的变量。</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">Author: </span><span class="post-copyright-info"><a href="mailto:undefined">kakaluoto</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">Link: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/">https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/C/">C++</a></div><div class="post_share"><div class="social-share" data-image="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="/libs/social-share/share.min.css" media="print" onload="this.media='all'"><script src="/libs/social-share/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2021/11/30/Factorization%20Machines/"><img class="prev-cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172015099.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous Post</div><div class="prev_info">【机器学习】推荐系统 Factorization Machines 因子分解机</div></div></a></div><div class="next-post pull-right"><a href="/2021/11/25/CMake%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B%E4%B8%8E%E6%95%B4%E7%90%86%E6%80%BB%E7%BB%93/"><img class="next-cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172012900.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next Post</div><div class="next_info">【C++】CMake使用示例与整理总结</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-09</div><div class="title">【04】【C++】C++中的枚举</div></div></a></div><div><a href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_10_19_6.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-14</div><div class="title">【02】【C++】C++类</div></div></a></div><div><a href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-06</div><div class="title">【03】【C++】C++中的静态</div></div></a></div><div><a href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-12</div><div class="title">【06】【C++】C++继承、虚函数、接口(纯虚函数)</div></div></a></div><div><a href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-11</div><div class="title">【05】【C++】C++析构函数</div></div></a></div><div><a href="/2021/11/25/CMake%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B%E4%B8%8E%E6%95%B4%E7%90%86%E6%80%BB%E7%BB%93/" title="【C++】CMake使用示例与整理总结"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172012900.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-25</div><div class="title">【C++】CMake使用示例与整理总结</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comment</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">kakaluoto</div><div class="author-info__description"></div></div><div class="card-info-data"><div class="card-info-data-item is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">35</div></a></div><div class="card-info-data-item is-center"><a href="/tags/"><div class="headline">Tags</div><div class="length-num">33</div></a></div></div><a class="button--animated" id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Kakaluoto"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Catalog</span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%9F%BA%E6%9C%AC%E7%94%A8%E6%B3%95"><span class="toc-number">1.</span> <span class="toc-text">一. 基本用法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BE%8B%E5%AD%901"><span class="toc-number">1.1.</span> <span class="toc-text">1. 例子1</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BE%8B%E5%AD%902"><span class="toc-number">1.2.</span> <span class="toc-text">2. 例子2</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E7%82%B9"><span class="toc-number">2.</span> <span class="toc-text">二. 需要注意的点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E6%97%A6%E5%A3%B0%E6%98%8E%E4%BA%86%E4%B8%80%E4%B8%AA%E5%BC%95%E7%94%A8%EF%BC%8C%E5%B0%B1%E4%B8%8D%E8%83%BD%E6%94%B9%E5%8F%98%E5%AE%83%E5%BC%95%E7%94%A8%E7%9A%84%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.1.</span> <span class="toc-text">1.  一旦声明了一个引用，就不能改变它引用的东西</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%8E%E6%8C%87%E9%92%88%E7%9A%84%E5%BC%82%E5%90%8C"><span class="toc-number">2.2.</span> <span class="toc-text">2. 与指针的异同</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【06】【C++】C++继承、虚函数、接口(纯虚函数)"/></a><div class="content"><a class="title" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)">【06】【C++】C++继承、虚函数、接口(纯虚函数)</a><time datetime="2024-12-11T16:00:00.000Z" title="Created 2024-12-12 00:00:00">2024-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【05】【C++】C++析构函数"/></a><div class="content"><a class="title" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数">【05】【C++】C++析构函数</a><time datetime="2024-12-10T16:00:00.000Z" title="Created 2024-12-11 00:00:00">2024-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【04】【C++】C++中的枚举"/></a><div class="content"><a class="title" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举">【04】【C++】C++中的枚举</a><time datetime="2024-12-08T16:00:00.000Z" title="Created 2024-12-09 00:00:00">2024-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【03】【C++】C++中的静态"/></a><div class="content"><a class="title" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态">【03】【C++】C++中的静态</a><time datetime="2024-12-05T16:00:00.000Z" title="Created 2024-12-06 00:00:00">2024-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_10_19_6.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【02】【C++】C++类"/></a><div class="content"><a class="title" href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类">【02】【C++】C++类</a><time datetime="2024-11-13T16:00:00.000Z" title="Created 2024-11-14 00:00:00">2024-11-14</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><img src="https://count.getloli.com/get/@:kakaluoto?theme=rule34" alt=":rule34" /><div class="copyright">&copy;2020 - 2026 By kakaluoto</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><img src="https://s1.ax1x.com/2023/01/05/pSkLKAJ.png" style="width:18px;height:18px;margin-bottom:-3px" alt="MOE ICP">
-<a href="https://icp.gov.moe/?keyword=20220014" target="_blank">萌ICP备20220014号</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between single-column and double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll To Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back To Top"><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><div class="search-dialog__title" id="local-search-title">Local search</div><div id="local-input-panel"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div></div><hr/><div id="local-search-results"></div><span class="search-close-button"><i class="fas fa-times"></i></span></div><div id="search-mask"></div></div><div><script src="/js/jquery.min.js"></script><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/libs/instantpage/instantpage.min.js" type="module"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"><script>function loadValine () {
-  function initValine () {
-    const valine = new Valine(Object.assign({
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io">kakaluoto</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/">https://kakaluoto.github.io/2021/11/27/01_C++%E5%BC%95%E7%94%A8/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/C/">C++</a></div><div class="post-share"><div class="social-share" data-image="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171659934.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="/libs/social-share/share.min.css" media="print" onload="this.media='all'"><script src="/libs/social-share/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2021/11/30/Factorization%20Machines/" title="【机器学习】推荐系统 Factorization Machines 因子分解机"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172015099.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">【机器学习】推荐系统 Factorization Machines 因子分解机</div></div><div class="info-2"><div class="info-item-1">前言因子分解机 (Factorization Machines) 是CTR预估的重要模型之一。要讲述因子分解机FM，就避不开逻辑回归LR（logistic Rgeression）和矩阵分解MF（Matrix Factorization）。 转自推荐系统玩家 之 因子分解机FM（Factorization Machines） - 知乎 (zhihu.com) 1.因子分解机的演变传统的推荐模型 上图是传统的推荐系统模型的分类，逻辑回归LR模型在传统的推荐模型中占据着非常重要的位置。而因子分解机的出现，也来源于逻辑回归和矩阵分解的演化。 首先我们知道，逻辑回归的是对所有特征的一个线性加权组合, 然后再加入Sigmoid逻辑函数：  \large \hat{y}(x)=w_{0}+w_{1} x_{1}+\ldots+w_{n} x_{n}=w_{0}+\sum_{i=1}^{n} w_{i} x_{i} \tag{1}对比与矩阵分解，虽然逻辑回归模型已经不单单考虑了用户的行为特征，也可以加入年龄，性别，物品的属性，时间，地点等等特征。但是逻辑回归表达能力仍然差的原因是仅仅用了每个单一...</div></div></div></a><a class="pagination-related" href="/2021/11/25/CMake%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B%E4%B8%8E%E6%95%B4%E7%90%86%E6%80%BB%E7%BB%93/" title="【C++】CMake使用示例与整理总结"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172012900.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">【C++】CMake使用示例与整理总结</div></div><div class="info-2"><div class="info-item-1">一. CMake使用示例与整理总结参考链接cmake使用示例与整理总结_carl的修行-CSDN博客 Linux CMake工程目录结构 | 蘑菇的博客 (quarkhackers.space) 1. cmake中一些预定义变量 PROJECT_SOURCE_DIR 工程的根目录  PROJECT_BINARY_DIR 运行cmake命令的目录,通常是${PROJECT_SOURCE_DIR}/build  CMAKE_INCLUDE_PATH 环境变量,非cmake变量  CMAKE_LIBRARY_PATH 环境变量  CMAKE_CURRENT_SOURCE_DIR 当前处理的CMakeLists.txt所在的路径  CMAKE_CURRENT_BINARY_DIR  target编译目录  使用ADD_SURDIRECTORY(src bin)可以更改此变量的值SET(EXECUTABLE_OUTPUT_PATH &lt;新路径&gt;)并不会对此变量有影响,只是改变了最终目标文件的存储路径     CMAKE_CURRENT_LIST_FILE 输出调用这个变量的CMa...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2021/12/10/ELF%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90/" title="【Linux】ELF文件解析"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172013142.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-12-10</div><div class="info-item-2">【Linux】ELF文件解析</div></div><div class="info-2"><div class="info-item-1">前言最近选了Linux内核原理的选修课，虽然因为课时比较短涉及到的内容只能涵盖Linux知识的一小部分，但是老师的水平确实很高，讲的知识也很深入，这次布置的小作业是编写Linux平台下的C语言程序实现如下功能： 模仿实现Linux下readelf工具的部分功能，能够对ELF可执行文件进行简单分析。（至少支持readelf工具的-h、-S、-s三个命令选项功能） 关于原理部分自认为没有能力和大佬们讲得一样透彻清楚，所以参考文章链接贴在了文章的末尾，看了一定就会明白的。 1.ELF文件介绍在 Linux 系统中，一个 ELF 文件主要用来表示 3 种类型的文件：  可执行文件：被操作系统中的加载器从硬盘上读取，载入到内存中去执行; 目标文件：被链接器读取，用来产生一个可执行文件或者共享库文件; 共享库文件：在动态链接的时候，由 ld-linux.so 来读取;   2.readelf命令1234567891011121314151617181920212223-a ：--all 显示全部信息,等价于 -h -l -S -s -r -d -V -A -I-h ：--file-heade...</div></div></div></a><a class="pagination-related" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-06</div><div class="info-item-2">【03】【C++】C++中的静态</div></div><div class="info-2"><div class="info-item-1">Static关键字static关键字在C++中有两个意思，这取决于上下文，其中之一是在类或结构体外使用static关键字，另一种是在类或结构体内使用static。类外部的static静态变量，意味着你声明为static的符号，链接只是在内部，这意味这它只能对你定义它的翻译单元可见。类内部的static静态变量，将与类的所有实例共享内存，这意味着该静态变量在你类中创建的所有实例中只有一个实例。对于static方法而言，这在告诉编译器这个方法只会在当前翻译单元中被用到，其他翻译单元不会调用，这将会影响链接过程。 静态变量或者函数意味着，当需要将这些函数或变量与实际定义的符号链接时，链接器不会在这个翻译单元的作用域之外寻找那个符号的定义。 类与结构体之外的静态Example 1123456789//main.cpp#include &lt;iostream&gt;int s_val = 10;int main() &#123;    std::cout &lt;&lt; s_val &lt;&lt; std::endl;    return 0;&#125; 12//Static.cp...</div></div></div></a><a class="pagination-related" href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_10_19_6.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-14</div><div class="info-item-2">【02】【C++】C++类</div></div><div class="info-2"><div class="info-item-1">C++类C++的类长什么样？12345678910111213141516#include &lt;iostream&gt;class Player&#123;    int x, y;    int speed;&#125;;int main() &#123;    Player player;    player.x = 0;    player.y = 0;    player.speed = 0;    return 0;&#125; 以上Class就构成了C++最简单的一个类，但是如果编译就会发现报错，这是因为C++类成员变量不经过任何声明默认就是私有的。 12D:\MyCppProject\untitled\main.cpp:12:12: error: &#x27;int Player::x&#x27; is private within this context   12 |     player.x = 0; 当定义成如下形式，就可以正常访问 1234567class Player&#123;public:    int x, y;    int speed;&#...</div></div></div></a><a class="pagination-related" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-11</div><div class="info-item-2">【05】【C++】C++析构函数</div></div><div class="info-2"><div class="info-item-1">析构函数构造函数是创建一个新的实例对象时运行，析构函数则是在销毁一个对象时运行。析构函数同时适用于栈和堆分配的对象。如果使用new分配一个对象，当你调用delete时，析构函数会被调用。析构函数使用的目的往往是为了释放资源。 代码样例 123456789101112131415161718192021222324252627282930313233#include &lt;iostream&gt;class Entity &#123;public:    float x, y;    Entity() &#123;        x = 0.0f;        y = 0.0f;        std::cout &lt;&lt; &quot;Created Entity&quot; &lt;&lt; std::endl;    &#125;    ~Entity() &#123;        std::cout &lt;&lt; &quot;Deleted Entity&quot; &lt;&lt; std::endl;    &#125;    void Print() ...</div></div></div></a><a class="pagination-related" href="/2021/11/25/CMake%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B%E4%B8%8E%E6%95%B4%E7%90%86%E6%80%BB%E7%BB%93/" title="【C++】CMake使用示例与整理总结"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172012900.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-25</div><div class="info-item-2">【C++】CMake使用示例与整理总结</div></div><div class="info-2"><div class="info-item-1">一. CMake使用示例与整理总结参考链接cmake使用示例与整理总结_carl的修行-CSDN博客 Linux CMake工程目录结构 | 蘑菇的博客 (quarkhackers.space) 1. cmake中一些预定义变量 PROJECT_SOURCE_DIR 工程的根目录  PROJECT_BINARY_DIR 运行cmake命令的目录,通常是${PROJECT_SOURCE_DIR}/build  CMAKE_INCLUDE_PATH 环境变量,非cmake变量  CMAKE_LIBRARY_PATH 环境变量  CMAKE_CURRENT_SOURCE_DIR 当前处理的CMakeLists.txt所在的路径  CMAKE_CURRENT_BINARY_DIR  target编译目录  使用ADD_SURDIRECTORY(src bin)可以更改此变量的值SET(EXECUTABLE_OUTPUT_PATH &lt;新路径&gt;)并不会对此变量有影响,只是改变了最终目标文件的存储路径     CMAKE_CURRENT_LIST_FILE 输出调用这个变量的CMa...</div></div></div></a><a class="pagination-related" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-09</div><div class="info-item-2">【04】【C++】C++中的枚举</div></div><div class="info-2"><div class="info-item-1">枚举枚举值默认从0开始，类内部的枚举并不是一个命名空间，因为每个实例用的枚举都一样，所以可以不构造实例直接通过类进行访问 12345678910111213141516#include &lt;iostream&gt;class Test &#123;public:    enum TestEnum &#123;        D, E = 5, F,G,H=1,I,J,K    &#125;;&#125;;int main() &#123;    Test test;    std::cout &lt;&lt; Test::D &lt;&lt; Test::E &lt;&lt; Test::F &lt;&lt; Test::G&lt;&lt; Test::H&lt;&lt; Test::I&lt;&lt; Test::J&lt;&lt; Test::K&lt;&lt; std::endl;    return 0;&#125; 1输出为05671234 </div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">kakaluoto</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Kakaluoto"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%9F%BA%E6%9C%AC%E7%94%A8%E6%B3%95"><span class="toc-number">1.</span> <span class="toc-text">一. 基本用法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BE%8B%E5%AD%901"><span class="toc-number">1.1.</span> <span class="toc-text">1. 例子1</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BE%8B%E5%AD%902"><span class="toc-number">1.2.</span> <span class="toc-text">2. 例子2</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E7%82%B9"><span class="toc-number">2.</span> <span class="toc-text">二. 需要注意的点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E6%97%A6%E5%A3%B0%E6%98%8E%E4%BA%86%E4%B8%80%E4%B8%AA%E5%BC%95%E7%94%A8%EF%BC%8C%E5%B0%B1%E4%B8%8D%E8%83%BD%E6%94%B9%E5%8F%98%E5%AE%83%E5%BC%95%E7%94%A8%E7%9A%84%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.1.</span> <span class="toc-text">1.  一旦声明了一个引用，就不能改变它引用的东西</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%8E%E6%8C%87%E9%92%88%E7%9A%84%E5%BC%82%E5%90%8C"><span class="toc-number">2.2.</span> <span class="toc-text">2. 与指针的异同</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录"><img src="/libs/extsrc/default.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【博客】Hexo 8 + Butterfly 5 升级记录"/></a><div class="content"><a class="title" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录">【博客】Hexo 8 + Butterfly 5 升级记录</a><time datetime="2026-12-01T16:00:00.000Z" title="Created 2026-12-02 00:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【06】【C++】C++继承、虚函数、接口(纯虚函数)"/></a><div class="content"><a class="title" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)">【06】【C++】C++继承、虚函数、接口(纯虚函数)</a><time datetime="2024-12-11T16:00:00.000Z" title="Created 2024-12-12 00:00:00">2024-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【05】【C++】C++析构函数"/></a><div class="content"><a class="title" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数">【05】【C++】C++析构函数</a><time datetime="2024-12-10T16:00:00.000Z" title="Created 2024-12-11 00:00:00">2024-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【04】【C++】C++中的枚举"/></a><div class="content"><a class="title" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举">【04】【C++】C++中的枚举</a><time datetime="2024-12-08T16:00:00.000Z" title="Created 2024-12-09 00:00:00">2024-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【03】【C++】C++中的静态"/></a><div class="content"><a class="title" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态">【03】【C++】C++中的静态</a><time datetime="2024-12-05T16:00:00.000Z" title="Created 2024-12-06 00:00:00">2024-12-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><img src="https://count.getloli.com/get/@:kakaluoto?theme=rule34" alt="visitor counter" style="display:block;margin:0 auto .6em;" onerror="this.style.display='none'" /><span class="copyright">&copy;&nbsp;2020 - 2026 By kakaluoto</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><img src="https://s1.ax1x.com/2023/01/05/pSkLKAJ.png" style="width:18px;height:18px;margin-bottom:-3px" alt="MOE ICP">
+<a href="https://icp.gov.moe/?keyword=20220014" target="_blank">萌ICP备20220014号</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="/libs/fancybox/fancybox.umd.js"></script><script src="/libs/instantpage/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"pageSize":10,"lang":"en","placeholder":"Please leave your footprints","meta":["nick","mail","link"],"recordIP":false,"enableQQ":false,"requiredFields":["nick","mail"]}
+
+  const initValine = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyValine = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const valineConfig = {
       el: '#vcomment',
       appId: 'VV8NE4j4SUD2gK92gRMlO6VD-gzGzoHsz',
       appKey: 'vxvwE6rJ0XETwlNkTzBoOkSU',
-      placeholder: 'Please leave your footprints',
       avatar: 'monsterid',
-      meta: 'nick,mail,link'.split(','),
-      pageSize: '10',
-      lang: 'en',
-      recordIP: false,
       serverURLs: '',
-      emojiCDN: '',
       emojiMaps: "",
-      enableQQ: false,
-      path: window.location.pathname,
-      requiredFields: ["nick,mail"],
-      visitor: false
-    }, null))
+      visitor: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || window.location.pathname
+    }
+
+    new Valine(valineConfig)
   }
 
-  if (typeof Valine === 'function') initValine() 
-  else getScript('/libs/valine/Valine.min.js').then(initValine)
-}
-
-if ('Valine' === 'Valine' || !false) {
-  if (false) btf.loadComment(document.getElementById('vcomment'),loadValine)
-  else setTimeout(loadValine, 0)
-} else {
-  function loadOtherComment () {
-    loadValine()
-  }
-}</script></div><script src="/js/szgotop.js"></script><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"> </div><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script>window.meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><script>(function () {
-  var apis = [
-    'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r',
-    'https://meting.mikus.ink/api?server=:server&type=:type&id=:id&r=:r',
-    'https://meting.elysium-stack.cn/api?server=:server&type=:type&id=:id&r=:r'
-  ];
-  var index = 0;
-
-  function hasPlayer () {
-    var el = document.querySelector('.aplayer');
-    return !!(el && el.querySelector('.aplayer-body'));
-  }
-
-  function retry () {
-    if (hasPlayer() || index >= apis.length - 1) return;
-    index += 1;
-    window.meting_api = apis[index];
-    if (typeof window.loadMeting === 'function') window.loadMeting();
-  }
-
-  window.addEventListener('load', function () { setTimeout(retry, 5000); });
-  setTimeout(retry, 15000);
-})();</script><script src="/libs/pjax/pjax.min.js"></script><script>let pjaxSelectors = [
-  'title',
-  '#config-diff',
-  '#body-wrap',
-  '#rightside-config-hide',
-  '#rightside-config-show',
-  '.js-pjax'
-]
-
-if (false) {
-  pjaxSelectors.unshift('meta[property="og:image"]', 'meta[property="og:title"]', 'meta[property="og:url"]')
-}
-
-var pjax = new Pjax({
-  elements: 'a:not([target="_blank"]):not([href="/about/"])',
-  selectors: pjaxSelectors,
-  cacheBust: false,
-  analytics: false,
-  scrollRestoration: false
-})
-
-document.addEventListener('pjax:send', function () {
-
-  // removeEventListener scroll 
-  window.removeEventListener('scroll', window.tocScrollFn)
-  window.removeEventListener('scroll', scrollCollect)
-
-  typeof preloader === 'object' && preloader.initLoading()
-  
-  if (window.aplayers) {
-    for (let i = 0; i < window.aplayers.length; i++) {
-      if (!window.aplayers[i].options.fixed) {
-        window.aplayers[i].destroy()
-      }
+  const loadValine = async (el, path) => {
+    if (typeof Valine === 'function') {
+      initValine(el, path)
+    } else {
+      await btf.getScript('/libs/valine/Valine.min.js')
+      initValine(el, path)
     }
   }
 
-  typeof typed === 'object' && typed.destroy()
+  if (isShuoshuo) {
+    'Valine' === 'Valine'
+      ? window.shuoshuoComment = { loadComment: loadValine }
+      : window.loadOtherComment = loadValine
+    return
+  }
 
-  //reset readmode
-  const $bodyClassList = document.body.classList
-  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+  if ('Valine' === 'Valine' || !false) {
+    if (false) btf.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script></div><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><script src="/js/szgotop.js" defer></script><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"></div><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/js/meting-fallback.js" defer></script><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script src="/libs/pjax/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
-})
-
-document.addEventListener('pjax:complete', function () {
-  window.refreshFn()
-
-  document.querySelectorAll('script[data-pjax]').forEach(item => {
-    const newScript = document.createElement('script')
-    const content = item.text || item.textContent || item.innerHTML || ""
-    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-    newScript.appendChild(document.createTextNode(content))
-    item.parentNode.replaceChild(newScript, item)
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/about/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
   })
 
-  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
-
-  typeof chatBtnFn === 'function' && chatBtnFn()
-  typeof panguInit === 'function' && panguInit()
-
-  // google analytics
-  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
-
-  // baidu analytics
-  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
-
-  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
-
-  // Analytics
-  if (false) {
-    MtaH5.pgv()
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
   }
 
-  // prismjs
-  typeof Prism === 'object' && Prism.highlightAll()
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
 
-  typeof preloader === 'object' && preloader.endLoading()
-})
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
 
-document.addEventListener('pjax:error', (e) => {
-  if (e.request.status === 404) {
-    pjax.loadUrl('/404.html')
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="/libs/busuanzi/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_clock_anzhiyu_injector_config(){
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/libs/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock_anzhiyu')
+    if(parent_div_git) {
+      parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
   }
-})</script><script async data-pjax src="/libs/busuanzi/busuanzi.pure.mini.js"></script></div><script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05';s.onload=function(){L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hibiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false})};document.body.appendChild(s)});</script></body></html>
+  var elist = 'null'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var qweather_key = 'b16a1fa0e63c46a4b8f28abfb06ae3fe';
+  var gaud_map_key = 'e2b04289e870b005374ee030148d64fd&s=rsv3';
+  var baidu_ak_key = 'undefined';
+  var flag = 0;
+  var clock_rectangle = '112.982279,28.19409';
+  var clock_default_rectangle_enable = 'false';
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  </script><script src="https://widget.qweather.net/simple/static/js/he-simple-common.js?v=2.0"></script><script data-pjax src="/libs/clock/clock.min.js"></script><!-- hexo injector body_end end --><script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05';s.onload=function(){L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hibiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false})};document.body.appendChild(s)});</script></body></html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html><html lang="zh-Hans" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>【博客】Hexo 8 + Butterfly 5 升级记录 | Kakaluoto's Blog</title><meta name="author" content="kakaluoto"><meta name="copyright" content="kakaluoto"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="前言这个博客从建站起就一直停在 Hexo 6.3.0 + Butterfly 3.8.4，主题还是 2021 年的版本。攒了几年没动，主要原因很朴素——能用就不想碰，一想到主题配置被自己改得面目全非，升级约等于重装。 直到 Hexo 8 出来后，hexo version 直接抛了一屏红字： 12ERROR Script load failed: themes\Butterfly\scripts\e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【博客】Hexo 8 + Butterfly 5 升级记录">
+<meta property="og:url" content="https://kakaluoto.github.io/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="Kakaluoto&#39;s Blog">
+<meta property="og:description" content="前言这个博客从建站起就一直停在 Hexo 6.3.0 + Butterfly 3.8.4，主题还是 2021 年的版本。攒了几年没动，主要原因很朴素——能用就不想碰，一想到主题配置被自己改得面目全非，升级约等于重装。 直到 Hexo 8 出来后，hexo version 直接抛了一屏红字： 12ERROR Script load failed: themes\Butterfly\scripts\e">
+<meta property="og:locale">
+<meta property="og:image" content="https://kakaluoto.github.io/libs/extsrc/default.jpg">
+<meta property="article:published_time" content="2026-12-01T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T16:43:04.606Z">
+<meta property="article:author" content="kakaluoto">
+<meta property="article:tag" content="Butterfly">
+<meta property="article:tag" content="hexo">
+<meta property="article:tag" content="博客">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://kakaluoto.github.io/libs/extsrc/default.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "【博客】Hexo 8 + Butterfly 5 升级记录",
+  "url": "https://kakaluoto.github.io/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/",
+  "image": "https://kakaluoto.github.io/libs/extsrc/default.jpg",
+  "datePublished": "2026-12-01T16:00:00.000Z",
+  "dateModified": "2026-12-01T16:43:04.606Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "kakaluoto",
+      "url": "https://kakaluoto.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/index.html"><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css"><link rel="stylesheet" href="/libs/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.1',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '【博客】Hexo 8 + Butterfly 5 升级记录',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preconnect" href="https://api.injahow.cn" crossorigin="anonymous"><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/szgotop.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="/libs/clock/clock.min.css" /><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/libs/extsrc/default.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Kakaluoto's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">【博客】Hexo 8 + Butterfly 5 升级记录</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">【博客】Hexo 8 + Butterfly 5 升级记录</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-01T16:00:00.000Z" title="Created 2026-12-02 00:00:00">2026-12-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-01T16:43:04.606Z" title="Updated 2026-12-02 00:43:04">2026-12-02</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>这个博客从建站起就一直停在 <strong>Hexo 6.3.0 + Butterfly 3.8.4</strong>，主题还是 2021 年的版本。攒了几年没动，主要原因很朴素——能用就不想碰，一想到主题配置被自己改得面目全非，升级约等于重装。</p>
+<p>直到 Hexo 8 出来后，<code>hexo version</code> 直接抛了一屏红字：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ERROR Script load failed: themes\Butterfly\scripts\events\init.js</span><br><span class="line">TypeError: require(...) is not a function</span><br></pre></td></tr></table></figure>
+<p>3.8.4 的主题脚本在 Hexo 8 下连启动都做不到。也就是说这台机器上的 Node 只要再升一次，博客就再也生成不出来了。躲不掉了，那就升。</p>
+<p>这篇记录三件事：<strong>怎么升的</strong>、<strong>相对旧版变了什么</strong>、<strong>以后写博客发博客跟以前有什么不一样</strong>。</p>
+<h2 id="一-先划边界"><a href="#一-先划边界" class="headerlink" title="一. 先划边界"></a>一. 先划边界</h2><p>升级前先把”什么绝对不能丢”写清楚，否则改到一半会迷失：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">必须保留</th>
+<th style="text-align:left">具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">URL</td>
+<td style="text-align:left">35 篇文章的 permalink 一个都不能变，否则外链和搜索引擎全废</td>
+</tr>
+<tr>
+<td style="text-align:left">内容</td>
+<td style="text-align:left">文章正文一个字不改，图片继续走 OSS</td>
+</tr>
+<tr>
+<td style="text-align:left">功能</td>
+<td style="text-align:left">播放器、Live2D、MathJax、本地搜索、Valine 评论、烟花彩带、关于页小游戏</td>
+</tr>
+<tr>
+<td style="text-align:left">性能成果</td>
+<td style="text-align:left">上一轮做的”全站无 jsdelivr、第三方库全部本地化”</td>
+</tr>
+<tr>
+<td style="text-align:left">自定义</td>
+<td style="text-align:left">鼠标指针、渐变页脚、返回顶部、访问计数图、萌 ICP 备案</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>同时明确<strong>不做</strong>的：不换域名、不迁移图片、不动 Markdown 渲染器（继续用 kramed）、不新增评论或统计。</p>
+<p>有了边界，接下来每一步都能拿这张表对照。</p>
+<h2 id="二-依赖升级"><a href="#二-依赖升级" class="headerlink" title="二. 依赖升级"></a>二. 依赖升级</h2><p>先把 <code>package.json</code> 改掉。这一步最省事，也最容易踩坑。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">依赖</th>
+<th style="text-align:left">旧</th>
+<th style="text-align:left">新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">hexo</td>
+<td style="text-align:left">6.3.0</td>
+<td style="text-align:left"><strong>8.1.2</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-renderer-pug</td>
+<td style="text-align:left">2.x</td>
+<td style="text-align:left"><strong>3.0.0</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-renderer-stylus</td>
+<td style="text-align:left">2.x</td>
+<td style="text-align:left"><strong>3.0.1</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-generator-index</td>
+<td style="text-align:left">3.x</td>
+<td style="text-align:left"><strong>4.0.0</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-generator-category</td>
+<td style="text-align:left">1.x</td>
+<td style="text-align:left"><strong>2.0.0</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">新增</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">hexo-util 4、moment-timezone</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>删掉的依赖及原因：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">依赖</th>
+<th style="text-align:left">为什么删</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">hexo-tag-aplayer + aplayer</td>
+<td style="text-align:left">依赖 2018 年的 <code>hexo-fs@0.2</code> / <code>hexo-util@0.1</code>，只为了一个 <code>&#123;% meting %&#125;</code> 标签</td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-theme-landscape</td>
+<td style="text-align:left">早就不用的备用主题</td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-renderer-swig / hexo-renderer-ejs</td>
+<td style="text-align:left">没有页面在用</td>
+</tr>
+<tr>
+<td style="text-align:left">hexo-butterfly-clock-anzhiyu</td>
+<td style="text-align:left">配置里 <code>enable: false</code>，一直没启用</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>然后：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install --ignore-scripts</span><br><span class="line">hexo version</span><br></pre></td></tr></table></figure>
+<p>这里有个<strong>顺序陷阱</strong>：装完依赖先别急着 <code>hexo generate</code>。此时主题还是 3.8.4，它的 <code>themes/Butterfly/scripts/events/init.js</code> 在 Hexo 8 下会直接抛错，整条命令失败。得先把主题换掉，或者接受这一步会报错。</p>
+<h2 id="三-主题：整目录换新，配置搬到根目录"><a href="#三-主题：整目录换新，配置搬到根目录" class="headerlink" title="三. 主题：整目录换新，配置搬到根目录"></a>三. 主题：整目录换新，配置搬到根目录</h2><h3 id="1-为什么不直接在主题里改"><a href="#1-为什么不直接在主题里改" class="headerlink" title="1. 为什么不直接在主题里改"></a>1. 为什么不直接在主题里改</h3><p>以前的改法是”打开 <code>themes/Butterfly/_config.yml</code>，把要改的行改掉”。这么干的后果是：主题目录和上游彻底分叉，下次升级主题要么手动 diff，要么重来一遍。</p>
+<p>新方案只有一条原则——<strong><code>themes/Butterfly/</code> 保持上游原样</strong>。</p>
+<p>Butterfly 5 的默认配置有 1144 行。整份复制出来改是行不通的，好在 Hexo 支持在仓库根目录放 <code>_config.butterfly.yml</code>，它会<strong>深度合并</strong>到主题默认配置之上：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">themes/Butterfly/_config.yml    ← 1144 行，上游原样，永远不动</span><br><span class="line">_config.butterfly.yml           ← 202 行，只写这个站真正改过的项</span><br></pre></td></tr></table></figure>
+<p>以后升级主题，只要把主题目录整个替换掉，配置自动生效。</p>
+<h3 id="2-主题替换"><a href="#2-主题替换" class="headerlink" title="2. 主题替换"></a>2. 主题替换</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm pack hexo-theme-butterfly@5.7.2</span><br><span class="line">tar -xzf hexo-theme-butterfly-5.7.2.tgz</span><br><span class="line">rm -rf themes/Butterfly &amp;&amp; mv package themes/Butterfly</span><br></pre></td></tr></table></figure>
+<p>（本来该用 git clone，但机器上 GitHub 的 HTTPS 全被 schannel 掐了，<code>SEC_E_NO_CREDENTIALS</code>，走 npm registry 反而顺畅。）</p>
+<h3 id="3-配置键名的映射"><a href="#3-配置键名的映射" class="headerlink" title="3. 配置键名的映射"></a>3. 配置键名的映射</h3><p>3.8.4 → 5.7.2 跨了两个大版本，配置被重写过。曾经改过的 43 处加上 11 个新增键，全部要按新键名搬过去：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">3.8.4</th>
+<th style="text-align:left">5.7.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>highlight_theme</code></td>
+<td style="text-align:left"><code>code_blocks.theme</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>highlight_copy</code> / <code>highlight_lang</code></td>
+<td style="text-align:left"><code>code_blocks.copy</code> / <code>code_blocks.language</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>highlight_shrink</code> / <code>highlight_height_limit</code> / <code>code_word_wrap</code></td>
+<td style="text-align:left"><code>code_blocks.shrink</code> / <code>.height_limit</code> / <code>.word_wrap</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>local_search.enable: true</code></td>
+<td style="text-align:left"><code>search.use: local_search</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mathjax.enable</code> + <code>mathjax.per_page</code></td>
+<td style="text-align:left"><code>math.use: mathjax</code> + <code>math.per_page</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>comments.use: [Valine]</code></td>
+<td style="text-align:left"><code>comments.use: Valine</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>valine.placeholder</code> / <code>lang</code> / <code>pageSize</code> / <code>guest_info</code> / <code>recordIP</code> / <code>requiredFields</code></td>
+<td style="text-align:left"><code>valine.option.*</code>（Valine 原生参数，注意 <code>guest_info</code> 要改成 <code>meta</code>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>runtimeshow.publish_date</code></td>
+<td style="text-align:left"><code>aside.card_webinfo.runtime_date</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>newest_comments.*</code></td>
+<td style="text-align:left"><code>aside.card_newest_comments.*</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>toc.enable</code></td>
+<td style="text-align:left"><code>toc.post</code> + <code>toc.page</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>anchor: false</code></td>
+<td style="text-align:left"><code>anchor.auto_update</code> + <code>anchor.click_to_scroll</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sharejs.enable</code> / <code>sharejs.sites</code></td>
+<td style="text-align:left"><code>share.use: sharejs</code> + <code>share.sharejs.sites</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>footer.copyright: true</code></td>
+<td style="text-align:left"><code>footer.copyright.enable</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cover.position</code></td>
+<td style="text-align:left">删除，改用 <code>index_layout</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>aplayerInject.*</code></td>
+<td style="text-align:left">删除，播放器改走 <code>inject</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>fancybox: true</code> / <code>medium_zoom</code></td>
+<td style="text-align:left"><code>lightbox: fancybox</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>preloader: false</code></td>
+<td style="text-align:left"><code>preloader.enable: false</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Open_Graph_meta: true</code></td>
+<td style="text-align:left"><code>Open_Graph_meta.enable: true</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CDN.xxx</code> 逐项</td>
+<td style="text-align:left"><code>CDN.option.xxx</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>有几个<strong>默认值悄悄变了</strong>，不显式写回去就会走样：</p>
+<ul>
+<li><code>footer.owner.since</code> 的默认值从 2020 变成 2025，页脚会从 <code>©2020 - 2026</code> 变成 <code>©2025 - 2026</code>；</li>
+<li><code>error_404.background</code> 默认值变成 <code>/img/error-page.png</code>；</li>
+<li><code>share.sharejs.sites</code> 默认值里 <code>twitter</code> 变成了 <code>x</code>。</li>
+</ul>
+<h3 id="4-CDN-模型也变了"><a href="#4-CDN-模型也变了" class="headerlink" title="4. CDN 模型也变了"></a>4. CDN 模型也变了</h3><p>3.8.4 是”配置里列一堆 URL”，5.7.2 改成三级解析：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">plugins.yml（每个库的包名/文件/版本）</span><br><span class="line">   ↓</span><br><span class="line">CDN.internal_provider / third_party_provider（去哪拿）</span><br><span class="line">   ↓</span><br><span class="line">CDN.option.xxx（单个覆盖）</span><br><span class="line">= theme.asset.xxx（模板真正用的变量）</span><br></pre></td></tr></table></figure>
+<p>模板里也从 <code>theme.CDN.fireworks</code> 变成了 <code>theme.asset.fireworks</code>，所以旧配置里的 CDN 段不能照抄，得整段按 <code>CDN.option</code> 重写。</p>
+<h2 id="四-自定义功能怎么搬的"><a href="#四-自定义功能怎么搬的" class="headerlink" title="四. 自定义功能怎么搬的"></a>四. 自定义功能怎么搬的</h2><p>这一节全是”3.8.4 时代靠改主题模板实现”的东西，现在尽量改用 <code>inject</code>，不再碰主题。</p>
+<h3 id="1-播放器（改动最大）"><a href="#1-播放器（改动最大）" class="headerlink" title="1. 播放器（改动最大）"></a>1. 播放器（改动最大）</h3><p>5.7.2 把 <code>aplayerInject</code> 和 <code>third-party/aplayer.pug</code> 一起删了。做法是把整段播放器塞进 <code>inject.bottom</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">inject:</span></span><br><span class="line">  <span class="attr">bottom:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;div</span> <span class="string">class=&quot;aplayer</span> <span class="literal">no</span><span class="string">-destroy&quot;</span> <span class="string">data-id=&quot;498105854&quot;</span> <span class="string">data-server=&quot;netease&quot;</span></span><br><span class="line">           <span class="string">data-type=&quot;playlist&quot;</span> <span class="string">data-fixed=&quot;true&quot;</span> <span class="string">data-autoplay=&quot;false&quot;</span></span><br><span class="line">           <span class="string">data-preload=&quot;none&quot;</span> <span class="string">data-lrcType=&quot;0&quot;&gt;&lt;/div&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/libs/aplayer/APlayer.min.css&quot;</span> <span class="string">media=&quot;print&quot;</span> <span class="string">onload=&quot;this.media=&#x27;all&#x27;&quot;&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/js/meting-fallback.js&quot;</span> <span class="string">defer&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/libs/aplayer/APlayer.min.js&quot;</span> <span class="string">defer&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/libs/meting/Meting.min.js&quot;</span> <span class="string">defer&gt;&lt;/script&gt;</span></span><br></pre></td></tr></table></figure>
+<p><code>meting-fallback.js</code> 是自己写的，干两件事：在 MetingJS 跑之前设好 <code>window.meting_api</code>，以及 5 秒 / 15 秒后如果还没生成播放器就换备用 API。<strong>它必须排在 <code>Meting.min.js</code> 之前</strong>，否则顺序一乱接口地址就被默认值覆盖了。</p>
+<p>音乐页的 <code>&#123;% meting %&#125;</code> 标签换成了等价的 <code>&lt;div&gt;</code>（属性直接从旧版 HTML 里抠出来的，保证歌单参数一模一样），于是 <code>hexo-tag-aplayer</code> 和 <code>aplayer</code> 这两个依赖可以彻底删掉。</p>
+<h3 id="2-返回顶部"><a href="#2-返回顶部" class="headerlink" title="2. 返回顶部"></a>2. 返回顶部</h3><p>旧版全站会加载 89 KB 的 jQuery，而 <code>szgotop.js</code> 用它干的事只有两件：监听滚动切换位移、点击后 600ms 缓动滚回顶部。</p>
+<p>5.x 已经不依赖 jQuery，为了这 20 行代码继续背 89 KB 不划算，所以把 <code>szgotop.js</code> 改写成原生 JS，阈值（500px）、位移（-200px / -999px）、动画时长全部保持不变。</p>
+<h3 id="3-静态资源搬家"><a href="#3-静态资源搬家" class="headerlink" title="3. 静态资源搬家"></a>3. 静态资源搬家</h3><p>主题里的 6 个自定义文件全部搬到站点自己的目录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">themes/Butterfly/source/css/&#123;footer,mouse,szgotop&#125;.css  →  source/css/</span><br><span class="line">themes/Butterfly/source/js/szgotop.js                   →  source/js/</span><br><span class="line">themes/Butterfly/source/img/scroll.png                  →  source/img/</span><br><span class="line">themes/Butterfly/source/js/jquery.min.js                →  删除</span><br></pre></td></tr></table></figure>
+<p>放主题里的东西，每次升级主题都会丢；放 <code>source/</code> 才是自己的。</p>
+<h3 id="4-页脚"><a href="#4-页脚" class="headerlink" title="4. 页脚"></a>4. 页脚</h3><p>页脚结构在 5.x 变了，有两块内容（访问计数图、萌 ICP 备案）必须嵌在特定位置，用 <code>footer.custom_text</code> 会跑到版权行下面，所以只能对主题打补丁——一共 3 行插入。</p>
+<h2 id="五-本地库的两个坑"><a href="#五-本地库的两个坑" class="headerlink" title="五. 本地库的两个坑"></a>五. 本地库的两个坑</h2><h3 id="1-MathJax-必须换成-4-x"><a href="#1-MathJax-必须换成-4-x" class="headerlink" title="1. MathJax 必须换成 4.x"></a>1. MathJax 必须换成 4.x</h3><p>上一轮本地化装的是 MathJax <strong>3.2.2</strong>（<code>es5/tex-mml-chtml.js</code>）。但 5.7.2 的 <code>mathjax.pug</code> 是照 MathJax 4/5 写的：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">output</span>: &#123; <span class="attr">font</span>: <span class="string">&#x27;mathjax-newcm&#x27;</span> &#125;</span><br><span class="line"><span class="attr">loader</span>: &#123; <span class="attr">load</span>: [<span class="string">&#x27;[tex]/mhchem&#x27;</span>, <span class="string">&#x27;ui/lazy&#x27;</span>] &#125;</span><br><span class="line"><span class="attr">paths</span>: &#123; <span class="string">&#x27;mathjax-newcm&#x27;</span>: <span class="string">&#x27;[mathjax]/../@mathjax/mathjax-newcm-font&#x27;</span> &#125;</span><br></pre></td></tr></table></figure>
+<p>这些都是 4.x 才有的东西，v3 加载会直接失败。所以本地库换成了 4.1.3，而且<strong>目录结构被约束死了</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">libs/mathjax/tex-mml-chtml.js        ← 包本体，[mathjax] = /libs/mathjax</span><br><span class="line">libs/@mathjax/mathjax-newcm-font/    ← 字体包必须在「上一级」</span><br></pre></td></tr></table></figure>
+<p>因为模板里那条路径是 <code>[mathjax]/../@mathjax/...</code>，<code>..</code> 会退回 <code>/libs</code>，所以字体包不能放进 <code>libs/mathjax/</code> 里面。体积 4.09 MB → 4.6 MB。</p>
+<h3 id="2-Fancybox-是-v6，不是-v3"><a href="#2-Fancybox-是-v6，不是-v3" class="headerlink" title="2. Fancybox 是 v6，不是 v3"></a>2. Fancybox 是 v6，不是 v3</h3><p>5.x 用 <code>@fancyapps/ui@6.1.15</code>，是原生 JS 的新版本；3.8.4 用的是 v3 的 jQuery 插件。文件名都叫 fancybox，但完全不是一套东西——沿用旧的，图片灯箱就打不开。</p>
+<h3 id="3-third-party-provider-设成-local-才真正断干净"><a href="#3-third-party-provider-设成-local-才真正断干净" class="headerlink" title="3. third_party_provider 设成 local 才真正断干净"></a>3. <code>third_party_provider</code> 设成 <code>local</code> 才真正断干净</h3><p>这一条挺反直觉：即使把所有资源都覆盖成本地路径，页面 <code>&lt;head&gt;</code> 里<strong>仍然</strong>会输出 <code>&lt;link rel=&quot;preconnect&quot; href=&quot;//cdn.jsdelivr.net&quot;&gt;</code>。因为主题是看 <code>CDN.third_party_provider</code> 这个设置值来决定要不要加预连接，跟实际有没有用到 CDN 无关。</p>
+<p>改成 <code>local</code> 之后才会不输出。顺带的好处：万一哪天漏配了某个资源，构建产物里会直接出现 <code>/pluginsSrc/...</code> 让你看得见，而不是悄悄从 CDN 拉。</p>
+<h2 id="六-结果"><a href="#六-结果" class="headerlink" title="六. 结果"></a>六. 结果</h2><div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">升级前</th>
+<th style="text-align:left">升级后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Hexo</td>
+<td style="text-align:left">6.3.0</td>
+<td style="text-align:left">8.1.2</td>
+</tr>
+<tr>
+<td style="text-align:left">Butterfly</td>
+<td style="text-align:left">3.8.4（改了 6 个模板）</td>
+<td style="text-align:left">5.7.2（原始文件 + 3 行插入）</td>
+</tr>
+<tr>
+<td style="text-align:left">页面数</td>
+<td style="text-align:left">108</td>
+<td style="text-align:left">108（URL 逐一对应，0 缺失）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>public/</code> 体积</td>
+<td style="text-align:left">12.74 MB</td>
+<td style="text-align:left">14.17 MB（+11%）</td>
+</tr>
+<tr>
+<td style="text-align:left">构建告警</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>cdn.jsdelivr.net</code> 引用</td>
+<td style="text-align:left">有</td>
+<td style="text-align:left"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">全站 jQuery</td>
+<td style="text-align:left">89 KB</td>
+<td style="text-align:left"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>体积涨的 1.4 MB 基本都来自 MathJax 4 的组件和字体（v3 是单个 bundle，v4 拆成了 bundle + 输入/输出/字体包）。</p>
+<h2 id="七-以后写博客，跟以前有什么不一样"><a href="#七-以后写博客，跟以前有什么不一样" class="headerlink" title="七. 以后写博客，跟以前有什么不一样"></a>七. 以后写博客，跟以前有什么不一样</h2><p>日常流程没变，还是那四条命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">hexo new &quot;文章标题&quot;</span><br><span class="line"># 写 markdown</span><br><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>
+<p>真正变的是<strong>“要改配置和样式时改哪里”</strong>：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">想做的事</th>
+<th style="text-align:left">以前</th>
+<th style="text-align:left">现在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">改主题配置（菜单、侧栏、评论…）</td>
+<td style="text-align:left">改 <code>themes/Butterfly/_config.yml</code></td>
+<td style="text-align:left">改根目录 <code>_config.butterfly.yml</code></td>
+</tr>
+<tr>
+<td style="text-align:left">加自定义 CSS / JS</td>
+<td style="text-align:left">丢进 <code>themes/Butterfly/source/</code></td>
+<td style="text-align:left">放 <code>source/css/</code>、<code>source/js/</code>，再用 <code>inject</code> 引入</td>
+</tr>
+<tr>
+<td style="text-align:left">改搜索行为</td>
+<td style="text-align:left"><code>search:</code> 写在主题配置里</td>
+<td style="text-align:left">写在站点 <code>_config.yml</code></td>
+</tr>
+<tr>
+<td style="text-align:left">升级主题</td>
+<td style="text-align:left">手工 diff，能跑就行</td>
+<td style="text-align:left">整目录替换 + 重放 3 行补丁</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>顺带一提，<strong>搜索配置以前一直是无效的</strong>：<code>hexo-generator-search</code> 读的是 <code>hexo.config.search</code>（站点配置），而 3.8.4 时代那几个键写在主题配置里，插件根本没看到，只是取值恰好等于它的默认值，所以一直没被发现。这次挪到 <code>_config.yml</code> 才算真正生效。</p>
+<h3 id="写文章本身：没变"><a href="#写文章本身：没变" class="headerlink" title="写文章本身：没变"></a>写文章本身：没变</h3><p>front-matter 还是老样子，一篇新文章长这样：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">【分类】文章标题</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-2</span></span><br><span class="line"><span class="attr">tags:</span> [<span class="string">hexo</span>,<span class="string">博客</span>]</span><br><span class="line"><span class="attr">cover:</span> <span class="string">https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/xxx.webp</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>cover</code> 不写的话会落到默认封面图（升级时顺手把这张默认图也本地化了，以前它挂在 jsdelivr 上）；</li>
+<li>有公式的文章照旧加 <code>mathjax: true</code>，<code>math.per_page: false</code> 保证只有这些文章才加载 MathJax；</li>
+<li>数学公式的写法不用改——5.x 会自动把 kramed 输出的 <code>&lt;script type=&quot;math/tex&quot;&gt;</code> 转成 <script type="math/tex">...</script> 再渲染。</li>
+</ul>
+<h3 id="几个新变化值得留意"><a href="#几个新变化值得留意" class="headerlink" title="几个新变化值得留意"></a>几个新变化值得留意</h3><ol>
+<li><strong><code>&#123;% meting %&#125;</code> 标签没了</strong>。想在文章里再插一个播放器，得手写 <code>&lt;div class=&quot;aplayer&quot; data-id=&quot;...&quot; data-server=&quot;netease&quot; data-type=&quot;playlist&quot;&gt;</code>。</li>
+<li><strong>Node 版本有要求</strong>：<code>package.json</code> 里写了 <code>&gt;=20.19.0</code>，换电脑部署时别用旧 Node。</li>
+<li><strong>主题标签插件更全了</strong>：<code>note</code>、<code>tabs</code>、<code>gallery</code>、<code>mermaid</code>、<code>chartjs</code>、<code>timeline</code>、<code>series</code> 这些都在，写复杂排版可以直接用。</li>
+<li><strong>主题升级要重放补丁</strong>：页脚和烟花的 3 行插入记录在 <code>docs/butterfly5-patches.md</code>，升级主题后照着补一遍。</li>
+</ol>
+<h3 id="关于视觉"><a href="#关于视觉" class="headerlink" title="关于视觉"></a>关于视觉</h3><p>有一点要有心理准备：Butterfly 5 的 UI 跟 3.8.4 肯定不一样——导航、卡片、代码块、目录（TOC）、页脚都有变化。这是跨大版本的必然结果，不是配置写错了。功能、URL、内容都没丢，但”像素级一模一样”做不到。</p>
+<h2 id="八-回滚"><a href="#八-回滚" class="headerlink" title="八. 回滚"></a>八. 回滚</h2><p>升级前打了 tag，真出问题一条命令回去：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">git switch source</span><br><span class="line">git reset --hard pre-hexo8-butterfly5-20261129</span><br><span class="line">npm ci</span><br><span class="line">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</span><br></pre></td></tr></table></figure>
+<p><code>.deploy_git</code> 是独立仓库，master 上的旧版本也还在。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>整体做了两天，真正的难点不是”改两个版本号”，而是三件事：</p>
+<ol>
+<li><strong>配置迁移</strong>——45 处改值要按新键名重写，还有几个默认值悄悄变了；</li>
+<li><strong>自定义功能回迁</strong>——播放器、返回顶部、页脚，以前靠改主题实现，现在尽量改走 <code>inject</code>；</li>
+<li><strong>本地库换血</strong>——MathJax 3→4、Fancybox 3→6，都是”名字一样但不是一套东西”的坑。</li>
+</ol>
+<p>最大的收获其实不是版本号，而是<strong>主题目录终于变成了上游原样</strong>。以后升级只需要整目录替换 + 补 3 行，不会再出现”配置改得面目全非、不敢升级”的局面了。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io">kakaluoto</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/">https://kakaluoto.github.io/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/hexo/">hexo</a><a class="post-meta__tags" href="/tags/Butterfly/">Butterfly</a><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/">博客</a></div><div class="post-share"><div class="social-share" data-image="/libs/extsrc/default.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="/libs/social-share/share.min.css" media="print" onload="this.media='all'"><script src="/libs/social-share/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">【06】【C++】C++继承、虚函数、接口(纯虚函数)</div></div><div class="info-2"><div class="info-item-1">C++继承demo1代码样例 12345678910111213141516171819202122232425262728293031#include &lt;iostream&gt;class Entity &#123;public:    float x, y;    void Move(float xa, float ya) &#123;        x += xa;        y += ya;    &#125;&#125;;class Player : public Entity &#123;public:    const char *Name;    void PrintName() &#123;        std::cout &lt;&lt; Name &lt;&lt; std::endl;    &#125;&#125;;int main() &#123;    Player player;    player.x = 1;    player.y = 2;    player.Move(5, 5);    std::cout &lt;&lt; si...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2022/01/10/Hexo%E5%9C%A8%E5%A4%9A%E5%8F%B0%E7%94%B5%E8%84%91%E4%B8%8A%E6%8F%90%E4%BA%A4%E5%92%8C%E6%9B%B4%E6%96%B0/" title="【博客】Hexo在多台电脑上提交和更新"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172017957.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2022-01-10</div><div class="info-item-2">【博客】Hexo在多台电脑上提交和更新</div></div><div class="info-2"><div class="info-item-1">前言我现在有两台电脑，最初第一次装好hexo环境的电脑在宿舍，姑且叫这台电脑“老电脑”吧，代表最初拥有hexo环境的电脑，然后事情是这样的去到工位的电脑上想要更新博客总是要远程启动宿舍的电脑才行，于是想要在工位电脑也能更新，这里工位的电脑姑且叫做“新电脑”吧。 最初搞这个多设备同步属实折腾了好半天，看了很多博客也在知乎上参考了不少，但总是需要在不同博客之间相互参考最终才完美解决，所以想要把这几天的经历总结一下。 一. hexo同步原理1.  hexo博客目录结构说明这是老电脑上的目录结构      文件夹 说明 是否需要上传github     node_modules hexo需要的模块，就是一些基础的npm安装模块，比如一些美化插件，在执行npm install的时候会重新生成 不需要   themes 主题文件 需要   public hexo g命令执行后生成的静态页面文件 不需要   packages.json 记录了hexo需要的包的信息，之后换电脑了npm根据这个信息来安装hexo环境 需要   _config.yml 全局配置文件，这个不用多说了吧 需要   .g...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">kakaluoto</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Kakaluoto"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E5%88%92%E8%BE%B9%E7%95%8C"><span class="toc-number">2.</span> <span class="toc-text">一. 先划边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BE%9D%E8%B5%96%E5%8D%87%E7%BA%A7"><span class="toc-number">3.</span> <span class="toc-text">二. 依赖升级</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E4%B8%BB%E9%A2%98%EF%BC%9A%E6%95%B4%E7%9B%AE%E5%BD%95%E6%8D%A2%E6%96%B0%EF%BC%8C%E9%85%8D%E7%BD%AE%E6%90%AC%E5%88%B0%E6%A0%B9%E7%9B%AE%E5%BD%95"><span class="toc-number">4.</span> <span class="toc-text">三. 主题：整目录换新，配置搬到根目录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%9B%B4%E6%8E%A5%E5%9C%A8%E4%B8%BB%E9%A2%98%E9%87%8C%E6%94%B9"><span class="toc-number">4.1.</span> <span class="toc-text">1. 为什么不直接在主题里改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%BB%E9%A2%98%E6%9B%BF%E6%8D%A2"><span class="toc-number">4.2.</span> <span class="toc-text">2. 主题替换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%85%8D%E7%BD%AE%E9%94%AE%E5%90%8D%E7%9A%84%E6%98%A0%E5%B0%84"><span class="toc-number">4.3.</span> <span class="toc-text">3. 配置键名的映射</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-CDN-%E6%A8%A1%E5%9E%8B%E4%B9%9F%E5%8F%98%E4%BA%86"><span class="toc-number">4.4.</span> <span class="toc-text">4. CDN 模型也变了</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD%E6%80%8E%E4%B9%88%E6%90%AC%E7%9A%84"><span class="toc-number">5.</span> <span class="toc-text">四. 自定义功能怎么搬的</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%92%AD%E6%94%BE%E5%99%A8%EF%BC%88%E6%94%B9%E5%8A%A8%E6%9C%80%E5%A4%A7%EF%BC%89"><span class="toc-number">5.1.</span> <span class="toc-text">1. 播放器（改动最大）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%BF%94%E5%9B%9E%E9%A1%B6%E9%83%A8"><span class="toc-number">5.2.</span> <span class="toc-text">2. 返回顶部</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E6%90%AC%E5%AE%B6"><span class="toc-number">5.3.</span> <span class="toc-text">3. 静态资源搬家</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%A1%B5%E8%84%9A"><span class="toc-number">5.4.</span> <span class="toc-text">4. 页脚</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E6%9C%AC%E5%9C%B0%E5%BA%93%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%9D%91"><span class="toc-number">6.</span> <span class="toc-text">五. 本地库的两个坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-MathJax-%E5%BF%85%E9%A1%BB%E6%8D%A2%E6%88%90-4-x"><span class="toc-number">6.1.</span> <span class="toc-text">1. MathJax 必须换成 4.x</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Fancybox-%E6%98%AF-v6%EF%BC%8C%E4%B8%8D%E6%98%AF-v3"><span class="toc-number">6.2.</span> <span class="toc-text">2. Fancybox 是 v6，不是 v3</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-third-party-provider-%E8%AE%BE%E6%88%90-local-%E6%89%8D%E7%9C%9F%E6%AD%A3%E6%96%AD%E5%B9%B2%E5%87%80"><span class="toc-number">6.3.</span> <span class="toc-text">3. third_party_provider 设成 local 才真正断干净</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E7%BB%93%E6%9E%9C"><span class="toc-number">7.</span> <span class="toc-text">六. 结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83-%E4%BB%A5%E5%90%8E%E5%86%99%E5%8D%9A%E5%AE%A2%EF%BC%8C%E8%B7%9F%E4%BB%A5%E5%89%8D%E6%9C%89%E4%BB%80%E4%B9%88%E4%B8%8D%E4%B8%80%E6%A0%B7"><span class="toc-number">8.</span> <span class="toc-text">七. 以后写博客，跟以前有什么不一样</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%99%E6%96%87%E7%AB%A0%E6%9C%AC%E8%BA%AB%EF%BC%9A%E6%B2%A1%E5%8F%98"><span class="toc-number">8.1.</span> <span class="toc-text">写文章本身：没变</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E6%96%B0%E5%8F%98%E5%8C%96%E5%80%BC%E5%BE%97%E7%95%99%E6%84%8F"><span class="toc-number">8.2.</span> <span class="toc-text">几个新变化值得留意</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E8%A7%86%E8%A7%89"><span class="toc-number">8.3.</span> <span class="toc-text">关于视觉</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB-%E5%9B%9E%E6%BB%9A"><span class="toc-number">9.</span> <span class="toc-text">八. 回滚</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">10.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录"><img src="/libs/extsrc/default.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【博客】Hexo 8 + Butterfly 5 升级记录"/></a><div class="content"><a class="title" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录">【博客】Hexo 8 + Butterfly 5 升级记录</a><time datetime="2026-12-01T16:00:00.000Z" title="Created 2026-12-02 00:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【06】【C++】C++继承、虚函数、接口(纯虚函数)"/></a><div class="content"><a class="title" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)">【06】【C++】C++继承、虚函数、接口(纯虚函数)</a><time datetime="2024-12-11T16:00:00.000Z" title="Created 2024-12-12 00:00:00">2024-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【05】【C++】C++析构函数"/></a><div class="content"><a class="title" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数">【05】【C++】C++析构函数</a><time datetime="2024-12-10T16:00:00.000Z" title="Created 2024-12-11 00:00:00">2024-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【04】【C++】C++中的枚举"/></a><div class="content"><a class="title" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举">【04】【C++】C++中的枚举</a><time datetime="2024-12-08T16:00:00.000Z" title="Created 2024-12-09 00:00:00">2024-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【03】【C++】C++中的静态"/></a><div class="content"><a class="title" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态">【03】【C++】C++中的静态</a><time datetime="2024-12-05T16:00:00.000Z" title="Created 2024-12-06 00:00:00">2024-12-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><img src="https://count.getloli.com/get/@:kakaluoto?theme=rule34" alt="visitor counter" style="display:block;margin:0 auto .6em;" onerror="this.style.display='none'" /><span class="copyright">&copy;&nbsp;2020 - 2026 By kakaluoto</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><img src="https://s1.ax1x.com/2023/01/05/pSkLKAJ.png" style="width:18px;height:18px;margin-bottom:-3px" alt="MOE ICP">
+<a href="https://icp.gov.moe/?keyword=20220014" target="_blank">萌ICP备20220014号</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="/libs/fancybox/fancybox.umd.js"></script><script src="/libs/instantpage/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"pageSize":10,"lang":"en","placeholder":"Please leave your footprints","meta":["nick","mail","link"],"recordIP":false,"enableQQ":false,"requiredFields":["nick","mail"]}
+
+  const initValine = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyValine = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const valineConfig = {
+      el: '#vcomment',
+      appId: 'VV8NE4j4SUD2gK92gRMlO6VD-gzGzoHsz',
+      appKey: 'vxvwE6rJ0XETwlNkTzBoOkSU',
+      avatar: 'monsterid',
+      serverURLs: '',
+      emojiMaps: "",
+      visitor: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || window.location.pathname
+    }
+
+    new Valine(valineConfig)
+  }
+
+  const loadValine = async (el, path) => {
+    if (typeof Valine === 'function') {
+      initValine(el, path)
+    } else {
+      await btf.getScript('/libs/valine/Valine.min.js')
+      initValine(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Valine' === 'Valine'
+      ? window.shuoshuoComment = { loadComment: loadValine }
+      : window.loadOtherComment = loadValine
+    return
+  }
+
+  if ('Valine' === 'Valine' || !false) {
+    if (false) btf.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script></div><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><script src="/js/szgotop.js" defer></script><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"></div><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/js/meting-fallback.js" defer></script><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script src="/libs/pjax/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/about/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="/libs/busuanzi/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_clock_anzhiyu_injector_config(){
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/libs/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock_anzhiyu')
+    if(parent_div_git) {
+      parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  }
+  var elist = 'null'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var qweather_key = 'b16a1fa0e63c46a4b8f28abfb06ae3fe';
+  var gaud_map_key = 'e2b04289e870b005374ee030148d64fd&s=rsv3';
+  var baidu_ak_key = 'undefined';
+  var flag = 0;
+  var clock_rectangle = '112.982279,28.19409';
+  var clock_default_rectangle_enable = 'false';
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  </script><script src="https://widget.qweather.net/simple/static/js/he-simple-common.js?v=2.0"></script><script data-pjax src="/libs/clock/clock.min.js"></script><!-- hexo injector body_end end --><script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05';s.onload=function(){L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hibiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false})};document.body.appendChild(s)});</script></body></html>

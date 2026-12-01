@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【高光谱】如何科学地利用高光谱图像合成对应的RGB图像? | Kakaluoto's Blog</title><meta name="keywords" content="图像处理,高光谱"><meta name="author" content="kakaluoto"><meta name="copyright" content="kakaluoto"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="如何科学地利用高光谱图像合成对应的RGB图像?1. 前言参考链接: 色匹配函数是什么？ - 知乎 (zhihu.com) 23. 颜色知识1-人类的视觉系统与颜色 - 知乎 (zhihu.com) 色彩空间基础 - 知乎 (zhihu.com) 色彩空间表示与转换 - 知乎 (zhihu.com) CIE XYZ - freshair_cn - 博客园 (cnblogs.com) CIE 1931">
+<!DOCTYPE html><html lang="zh-Hans" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>【高光谱】如何科学地利用高光谱图像合成对应的RGB图像? | Kakaluoto's Blog</title><meta name="author" content="kakaluoto"><meta name="copyright" content="kakaluoto"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="如何科学地利用高光谱图像合成对应的RGB图像?1. 前言参考链接: 色匹配函数是什么？ - 知乎 (zhihu.com) 23. 颜色知识1-人类的视觉系统与颜色 - 知乎 (zhihu.com) 色彩空间基础 - 知乎 (zhihu.com) 色彩空间表示与转换 - 知乎 (zhihu.com) CIE XYZ - freshair_cn - 博客园 (cnblogs.com) CIE 1931">
 <meta property="og:type" content="article">
 <meta property="og:title" content="【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?">
 <meta property="og:url" content="https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/index.html">
@@ -12,25 +12,175 @@
 <meta property="article:tag" content="图像处理">
 <meta property="article:tag" content="高光谱">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp"><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/"><link rel="preconnect" href="https://api.injahow.cn" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+<meta name="twitter:image" content="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?",
+  "url": "https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/",
+  "image": "https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp",
+  "datePublished": "2023-05-18T16:00:00.000Z",
+  "dateModified": "2026-11-29T06:34:09.963Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "kakaluoto",
+      "url": "https://kakaluoto.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171725027.png"><link rel="canonical" href="https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/index.html"><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/libs/fontawesome/css/all.min.css"><link rel="stylesheet" href="/libs/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
   root: '/',
   algolia: undefined,
-  localSearch: {"path":"search.xml","languages":{"hits_empty":"We didn't find any results for the search: ${query}"}},
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
   translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
   copy: {
-    success: 'Copy successfully',
-    error: 'Copy error',
-    noSupport: 'The browser does not support'
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
   },
   relativeDate: {
     homepage: false,
     post: false
   },
   runtime: 'days',
-  date_suffix: {
-    just: 'Just',
+  dateSuffix: {
+    just: 'Just now',
     min: 'minutes ago',
     hour: 'hours ago',
     day: 'days ago',
@@ -39,116 +189,24 @@
   copyright: undefined,
   lightbox: 'fancybox',
   Snackbar: undefined,
-  source: {
-    jQuery: '/js/jquery.min.js',
-    justifiedGallery: {
-      js: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
-      css: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/css/justifiedGallery.min.css'
-    },
-    fancybox: {
-      js: '/libs/fancybox/jquery.fancybox.min.js',
-      css: '/libs/fancybox/jquery.fancybox.min.css'
-    }
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.1',
+    buttonText: 'Load More'
   },
   isPhotoFigcaption: false,
-  islazyload: false,
-  isanchor: false
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
   title: '【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?',
-  isPost: true,
-  isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-11-29 14:34:09'
-}</script><noscript><style type="text/css">
-  #nav {
-    opacity: 1
-  }
-  .justified-gallery img {
-    opacity: 1
-  }
-
-  #recent-posts time,
-  #post-meta time {
-    display: inline !important
-  }
-</style></noscript><script>(win=>{
-    win.saveToLocal = {
-      set: function setWithExpiry(key, value, ttl) {
-        if (ttl === 0) return
-        const now = new Date()
-        const expiryDay = ttl * 86400000
-        const item = {
-          value: value,
-          expiry: now.getTime() + expiryDay,
-        }
-        localStorage.setItem(key, JSON.stringify(item))
-      },
-
-      get: function getWithExpiry(key) {
-        const itemStr = localStorage.getItem(key)
-
-        if (!itemStr) {
-          return undefined
-        }
-        const item = JSON.parse(itemStr)
-        const now = new Date()
-
-        if (now.getTime() > item.expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return item.value
-      }
-    }
-  
-    win.getScript = url => new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = url
-      script.async = true
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    })
-  
-      win.activateDarkMode = function () {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = function () {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-          if (t === 'dark') activateDarkMode()
-          else if (t === 'light') activateLightMode()
-        
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-    const detectApple = () => {
-      if (GLOBAL_CONFIG_SITE.isHome && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-    document.addEventListener('pjax:complete', detectApple)})(window)</script><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/szgotop.css" /><div id="aplayer"></div><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">35</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">Tags</div><div class="length-num">33</div></a></div></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp')"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">Kakaluoto's Blog</a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2023-05-18T16:00:00.000Z" title="Created 2023-05-19 00:00:00">2023-05-19</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-29T06:34:09.963Z" title="Updated 2026-11-29 14:34:09">2026-11-29</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post View:</span><span id="busuanzi_value_page_pv"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="如何科学地利用高光谱图像合成对应的RGB图像"><a href="#如何科学地利用高光谱图像合成对应的RGB图像" class="headerlink" title="如何科学地利用高光谱图像合成对应的RGB图像?"></a>如何科学地利用高光谱图像合成对应的RGB图像?</h1><h2 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h2><p>参考链接:</p>
+  pageType: 'post'
+}</script><link rel="preconnect" href="https://api.injahow.cn" crossorigin="anonymous"><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="/css/szgotop.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="/libs/clock/clock.min.css" /><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Kakaluoto's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">【高光谱】如何科学地利用高光谱图像合成对应的RGB图像?</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2023-05-18T16:00:00.000Z" title="Created 2023-05-19 00:00:00">2023-05-19</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-29T06:34:09.963Z" title="Updated 2026-11-29 14:34:09">2026-11-29</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="如何科学地利用高光谱图像合成对应的RGB图像"><a href="#如何科学地利用高光谱图像合成对应的RGB图像" class="headerlink" title="如何科学地利用高光谱图像合成对应的RGB图像?"></a>如何科学地利用高光谱图像合成对应的RGB图像?</h1><h2 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h2><p>参考链接:</p>
 <p><a target="_blank" rel="noopener" href="https://www.zhihu.com/question/265276755">色匹配函数是什么？ - 知乎 (zhihu.com)</a></p>
 <p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/84891237">23. 颜色知识1-人类的视觉系统与颜色 - 知乎 (zhihu.com)</a></p>
 <p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/24214731">色彩空间基础 - 知乎 (zhihu.com)</a></p>
@@ -222,192 +280,227 @@ C = \begin{cases}
 12.92C_{lin} &,C_{lin} \leq 0.0031308 \\
 1.055C_{lin}^{1/2.4} - 0.055 &,C_{lin} \gt 0.0031308
 \end{cases}</script><p>在粗略的场景下，也可以直接使用 γ=2.2 的公式代替。</p>
-<h2 id="6-代码实现"><a href="#6-代码实现" class="headerlink" title="6. 代码实现"></a>6. 代码实现</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># coding=utf-8</span></span><br><span class="line"><span class="keyword">import</span> scipy.io <span class="keyword">as</span> sio</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> cv2</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">GeneratorRGB</span>:</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, wave_length</span>):</span><br><span class="line">        <span class="comment"># 波长</span></span><br><span class="line">        self.wavelengths = wave_length</span><br><span class="line">        <span class="comment"># self.transform_matrix = [[2.36461385, -0.89654057, -0.46807328],</span></span><br><span class="line">        <span class="comment">#                          [-0.51516621, 1.4264081, 0.0887581],</span></span><br><span class="line">        <span class="comment">#                          [0.0052037, -0.01440816, 1.00920446]]</span></span><br><span class="line">		<span class="comment"># 转换矩阵</span></span><br><span class="line">        self.transform_matrix = [[<span class="number">3.1338561</span>, -<span class="number">1.6168667</span>, -<span class="number">0.4906146</span>],</span><br><span class="line">                                 [-<span class="number">0.9787684</span>, <span class="number">1.9161415</span>, <span class="number">0.0334540</span>],</span><br><span class="line">                                 [<span class="number">0.0719453</span>, -<span class="number">0.2289914</span>, <span class="number">1.4052427</span>]]</span><br><span class="line">	<span class="comment"># g(x;u,sigma1,sigma2)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">piecewise_gaussian</span>(<span class="params">self, x, u, sigma1, sigma2</span>):</span><br><span class="line">        <span class="keyword">return</span> np.where(x &lt; u, np.exp(-<span class="number">0.5</span> * (x - u) ** <span class="number">2</span> / sigma1 ** <span class="number">2</span>), np.exp(-<span class="number">0.5</span> * (x - u) ** <span class="number">2</span> / sigma2 ** <span class="number">2</span>))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">x_gaussian</span>(<span class="params">self, wavelength, adj=<span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.362</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">442.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">16.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">26.7</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += -<span class="number">0.065</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                   <span class="number">501.1</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                   <span class="number">20.4</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                   <span class="number">26.2</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">1.056</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">599.8</span> + adj[<span class="number">2</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">37.9</span> + adj[<span class="number">2</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">31.0</span> + adj[<span class="number">2</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">y_gaussian</span>(<span class="params">self, wavelength, adj=<span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.286</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">530.9</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">16.3</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">31.1</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">0.821</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">568.8</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">46.9</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">40.5</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">z_gaussian</span>(<span class="params">self, wavelength, adj: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.980</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">437.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">11.8</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">36.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">0.681</span> * self.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">459.0</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">26.0</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">13.8</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">        <span class="comment"># color matching function</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 计算色匹配函数值</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_CIE_XYZ_weights</span>(<span class="params">self, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        cie_x = self.x_gaussian(self.wavelengths, adj=adj_x)</span><br><span class="line">        cie_y = self.y_gaussian(self.wavelengths, adj=adj_y)</span><br><span class="line">        cie_z = self.z_gaussian(self.wavelengths, adj=adj_z)</span><br><span class="line">        <span class="keyword">return</span> cie_x, cie_y, cie_z</span><br><span class="line">	</span><br><span class="line">    <span class="comment"># 显示CIE-xyz色匹配函数曲线</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">show_weights_curve</span>(<span class="params">self, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        <span class="comment"># adj_x = [&#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;]</span></span><br><span class="line">        <span class="comment">#</span></span><br><span class="line">        <span class="comment"># adj_y = [&#123;&quot;u&quot;: -50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: -50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;]</span></span><br><span class="line">        <span class="comment">#</span></span><br><span class="line">        <span class="comment"># adj_z = [&#123;&quot;u&quot;: 0, &quot;sigma1&quot;: 10, &quot;sigma2&quot;: 10&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 0, &quot;sigma1&quot;: 10, &quot;sigma2&quot;: 30&#125;]</span></span><br><span class="line">        <span class="comment"># rgb_generator.show_weights_curve(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span></span><br><span class="line">        cie_x, cie_y, cie_z = self.get_CIE_XYZ_weights(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span><br><span class="line">        plt.figure(<span class="string">&quot;xyz_cmf&quot;</span>)</span><br><span class="line">        plt.xlabel(<span class="string">&quot;wave length/nm&quot;</span>)</span><br><span class="line">        plt.ylabel(<span class="string">&quot;value&quot;</span>)</span><br><span class="line">        plt.plot(self.wavelengths, cie_x, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;r&quot;</span>, label=<span class="string">&quot;x&quot;</span>)</span><br><span class="line">        plt.plot(self.wavelengths, cie_y, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;g&quot;</span>, label=<span class="string">&quot;y&quot;</span>)</span><br><span class="line">        plt.plot(self.wavelengths, cie_z, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;b&quot;</span>, label=<span class="string">&quot;z&quot;</span>)</span><br><span class="line">        plt.legend()</span><br><span class="line">        plt.grid()</span><br><span class="line">        plt.show()</span><br><span class="line">	</span><br><span class="line">    <span class="comment"># 伽马校正</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">gamma_correction</span>(<span class="params">self, rgb, gamma=<span class="number">1.5</span></span>):</span><br><span class="line">        rgb = np.power(rgb, <span class="number">1</span> / gamma)</span><br><span class="line">        <span class="keyword">return</span> rgb</span><br><span class="line">	<span class="comment"># 将高光谱图像合成为RGB图像</span></span><br><span class="line">    <span class="comment"># 高光谱图像 宽width,高height,通道数channels</span></span><br><span class="line">    <span class="comment"># hyper_image.shape == (height,width,channels) </span></span><br><span class="line">    <span class="comment"># adj_x,adj_y,adj_z,用来微调,u和sigma，改变xyz曲线的形状实现特殊效果</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_rgb</span>(<span class="params">self, hyper_image, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span>, BGR=<span class="literal">True</span>,</span></span><br><span class="line"><span class="params">                gamma_correction=<span class="literal">False</span></span>):</span><br><span class="line"></span><br><span class="line">        cie_x, cie_y, cie_z = self.get_CIE_XYZ_weights(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span><br><span class="line">        X = np.<span class="built_in">sum</span>(hyper_image * cie_x, axis=<span class="number">2</span>)</span><br><span class="line">        Y = np.<span class="built_in">sum</span>(hyper_image * cie_y, axis=<span class="number">2</span>)</span><br><span class="line">        Z = np.<span class="built_in">sum</span>(hyper_image * cie_z, axis=<span class="number">2</span>)</span><br><span class="line">        R = X * self.transform_matrix[<span class="number">0</span>][<span class="number">0</span>] + Y * self.transform_matrix[<span class="number">0</span>][<span class="number">1</span>] + Z * self.transform_matrix[<span class="number">0</span>][<span class="number">2</span>]</span><br><span class="line">        G = X * self.transform_matrix[<span class="number">1</span>][<span class="number">0</span>] + Y * self.transform_matrix[<span class="number">1</span>][<span class="number">1</span>] + Z * self.transform_matrix[<span class="number">1</span>][<span class="number">2</span>]</span><br><span class="line">        B = X * self.transform_matrix[<span class="number">2</span>][<span class="number">0</span>] + Y * self.transform_matrix[<span class="number">2</span>][<span class="number">1</span>] + Z * self.transform_matrix[<span class="number">2</span>][<span class="number">2</span>]</span><br><span class="line">        <span class="keyword">if</span> BGR:</span><br><span class="line">            rgb_img = np.stack((B, G, R), axis=-<span class="number">1</span>)</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            rgb_img = np.stack((R, G, B), axis=-<span class="number">1</span>)</span><br><span class="line">        rgb_img = (rgb_img - np.<span class="built_in">min</span>(rgb_img)) / (np.<span class="built_in">max</span>(rgb_img) - np.<span class="built_in">min</span>(rgb_img))</span><br><span class="line">        <span class="keyword">if</span> gamma_correction:</span><br><span class="line">            rgb_img = self.gamma_correction(rgb_img)</span><br><span class="line">        <span class="keyword">return</span> rgb_img</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据txt波长信息生成对应的npy波长文件</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">envitxt2npy</span>(<span class="params">txt_path, npy_savepath</span>):</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(txt_path) <span class="keyword">as</span> f:</span><br><span class="line">        lines = f.readlines()[<span class="number">3</span>:]</span><br><span class="line">        wavelengths = [<span class="built_in">float</span>(re.findall(<span class="string">r&quot;\d+\.?\d*&quot;</span>, line)[<span class="number">0</span>]) <span class="keyword">for</span> line <span class="keyword">in</span> lines]</span><br><span class="line">    wavelengths = np.array(wavelengths)</span><br><span class="line">    np.save(os.path.join(npy_savepath, <span class="string">&quot;wavelengths_&quot;</span> + <span class="built_in">str</span>(<span class="built_in">len</span>(wavelengths)) + <span class="string">&quot;.npy&quot;</span>), wavelengths)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    envitxt2npy(<span class="string">&quot;envi_plot.txt&quot;</span>, <span class="string">&quot;.&quot;</span>)</span><br><span class="line">    wavelengths = np.load(<span class="string">&quot;wavelengths_128.npy&quot;</span>)</span><br><span class="line">    <span class="comment"># wavelengths_96 = wavelengths[31:223:2]</span></span><br><span class="line">    rgb_generator = GeneratorRGB(wavelengths)</span><br><span class="line"></span><br><span class="line">    rgb_generator.show_weights_curve()</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="6-代码实现"><a href="#6-代码实现" class="headerlink" title="6. 代码实现"></a>6. 代码实现</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># coding=utf-8</span></span><br><span class="line"><span class="keyword">import</span> scipy.io <span class="keyword">as</span> sio</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> cv2</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">GeneratorRGB</span>:</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, wave_length</span>):</span><br><span class="line">        <span class="comment"># 波长</span></span><br><span class="line">        <span class="variable language_">self</span>.wavelengths = wave_length</span><br><span class="line">        <span class="comment"># self.transform_matrix = [[2.36461385, -0.89654057, -0.46807328],</span></span><br><span class="line">        <span class="comment">#                          [-0.51516621, 1.4264081, 0.0887581],</span></span><br><span class="line">        <span class="comment">#                          [0.0052037, -0.01440816, 1.00920446]]</span></span><br><span class="line">		<span class="comment"># 转换矩阵</span></span><br><span class="line">        <span class="variable language_">self</span>.transform_matrix = [[<span class="number">3.1338561</span>, -<span class="number">1.6168667</span>, -<span class="number">0.4906146</span>],</span><br><span class="line">                                 [-<span class="number">0.9787684</span>, <span class="number">1.9161415</span>, <span class="number">0.0334540</span>],</span><br><span class="line">                                 [<span class="number">0.0719453</span>, -<span class="number">0.2289914</span>, <span class="number">1.4052427</span>]]</span><br><span class="line">	<span class="comment"># g(x;u,sigma1,sigma2)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">piecewise_gaussian</span>(<span class="params">self, x, u, sigma1, sigma2</span>):</span><br><span class="line">        <span class="keyword">return</span> np.where(x &lt; u, np.exp(-<span class="number">0.5</span> * (x - u) ** <span class="number">2</span> / sigma1 ** <span class="number">2</span>), np.exp(-<span class="number">0.5</span> * (x - u) ** <span class="number">2</span> / sigma2 ** <span class="number">2</span>))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">x_gaussian</span>(<span class="params">self, wavelength, adj=<span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.362</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">442.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">16.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">26.7</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += -<span class="number">0.065</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                   <span class="number">501.1</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                   <span class="number">20.4</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                   <span class="number">26.2</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">1.056</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">599.8</span> + adj[<span class="number">2</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">37.9</span> + adj[<span class="number">2</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">31.0</span> + adj[<span class="number">2</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">y_gaussian</span>(<span class="params">self, wavelength, adj=<span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.286</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">530.9</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">16.3</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">31.1</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">0.821</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">568.8</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">46.9</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">40.5</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">z_gaussian</span>(<span class="params">self, wavelength, adj: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> adj:</span><br><span class="line">            adj = [&#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;,</span><br><span class="line">                   &#123;<span class="string">&quot;u&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma1&quot;</span>: <span class="number">0</span>, <span class="string">&quot;sigma2&quot;</span>: <span class="number">0</span>&#125;]</span><br><span class="line">        result = <span class="number">0.980</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                 <span class="number">437.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                 <span class="number">11.8</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                 <span class="number">36.0</span> + adj[<span class="number">0</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        result += <span class="number">0.681</span> * <span class="variable language_">self</span>.piecewise_gaussian(wavelength,</span><br><span class="line">                                                  <span class="number">459.0</span> + adj[<span class="number">1</span>][<span class="string">&quot;u&quot;</span>],</span><br><span class="line">                                                  <span class="number">26.0</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma1&quot;</span>],</span><br><span class="line">                                                  <span class="number">13.8</span> + adj[<span class="number">1</span>][<span class="string">&quot;sigma2&quot;</span>])</span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line">        <span class="comment"># color matching function</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 计算色匹配函数值</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_CIE_XYZ_weights</span>(<span class="params">self, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        cie_x = <span class="variable language_">self</span>.x_gaussian(<span class="variable language_">self</span>.wavelengths, adj=adj_x)</span><br><span class="line">        cie_y = <span class="variable language_">self</span>.y_gaussian(<span class="variable language_">self</span>.wavelengths, adj=adj_y)</span><br><span class="line">        cie_z = <span class="variable language_">self</span>.z_gaussian(<span class="variable language_">self</span>.wavelengths, adj=adj_z)</span><br><span class="line">        <span class="keyword">return</span> cie_x, cie_y, cie_z</span><br><span class="line">	</span><br><span class="line">    <span class="comment"># 显示CIE-xyz色匹配函数曲线</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">show_weights_curve</span>(<span class="params">self, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span></span>):</span><br><span class="line">        <span class="comment"># adj_x = [&#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;]</span></span><br><span class="line">        <span class="comment">#</span></span><br><span class="line">        <span class="comment"># adj_y = [&#123;&quot;u&quot;: -50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: -50, &quot;sigma1&quot;: 0, &quot;sigma2&quot;: 0&#125;]</span></span><br><span class="line">        <span class="comment">#</span></span><br><span class="line">        <span class="comment"># adj_z = [&#123;&quot;u&quot;: 0, &quot;sigma1&quot;: 10, &quot;sigma2&quot;: 10&#125;,</span></span><br><span class="line">        <span class="comment">#          &#123;&quot;u&quot;: 0, &quot;sigma1&quot;: 10, &quot;sigma2&quot;: 30&#125;]</span></span><br><span class="line">        <span class="comment"># rgb_generator.show_weights_curve(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span></span><br><span class="line">        cie_x, cie_y, cie_z = <span class="variable language_">self</span>.get_CIE_XYZ_weights(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span><br><span class="line">        plt.figure(<span class="string">&quot;xyz_cmf&quot;</span>)</span><br><span class="line">        plt.xlabel(<span class="string">&quot;wave length/nm&quot;</span>)</span><br><span class="line">        plt.ylabel(<span class="string">&quot;value&quot;</span>)</span><br><span class="line">        plt.plot(<span class="variable language_">self</span>.wavelengths, cie_x, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;r&quot;</span>, label=<span class="string">&quot;x&quot;</span>)</span><br><span class="line">        plt.plot(<span class="variable language_">self</span>.wavelengths, cie_y, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;g&quot;</span>, label=<span class="string">&quot;y&quot;</span>)</span><br><span class="line">        plt.plot(<span class="variable language_">self</span>.wavelengths, cie_z, linewidth=<span class="number">1.5</span>, color=<span class="string">&quot;b&quot;</span>, label=<span class="string">&quot;z&quot;</span>)</span><br><span class="line">        plt.legend()</span><br><span class="line">        plt.grid()</span><br><span class="line">        plt.show()</span><br><span class="line">	</span><br><span class="line">    <span class="comment"># 伽马校正</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">gamma_correction</span>(<span class="params">self, rgb, gamma=<span class="number">1.5</span></span>):</span><br><span class="line">        rgb = np.power(rgb, <span class="number">1</span> / gamma)</span><br><span class="line">        <span class="keyword">return</span> rgb</span><br><span class="line">	<span class="comment"># 将高光谱图像合成为RGB图像</span></span><br><span class="line">    <span class="comment"># 高光谱图像 宽width,高height,通道数channels</span></span><br><span class="line">    <span class="comment"># hyper_image.shape == (height,width,channels) </span></span><br><span class="line">    <span class="comment"># adj_x,adj_y,adj_z,用来微调,u和sigma，改变xyz曲线的形状实现特殊效果</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_rgb</span>(<span class="params">self, hyper_image, adj_x: <span class="built_in">list</span> = <span class="literal">None</span>, adj_y: <span class="built_in">list</span> = <span class="literal">None</span>, adj_z: <span class="built_in">list</span> = <span class="literal">None</span>, BGR=<span class="literal">True</span>,</span></span><br><span class="line"><span class="params">                gamma_correction=<span class="literal">False</span></span>):</span><br><span class="line"></span><br><span class="line">        cie_x, cie_y, cie_z = <span class="variable language_">self</span>.get_CIE_XYZ_weights(adj_x=adj_x, adj_y=adj_y, adj_z=adj_z)</span><br><span class="line">        X = np.<span class="built_in">sum</span>(hyper_image * cie_x, axis=<span class="number">2</span>)</span><br><span class="line">        Y = np.<span class="built_in">sum</span>(hyper_image * cie_y, axis=<span class="number">2</span>)</span><br><span class="line">        Z = np.<span class="built_in">sum</span>(hyper_image * cie_z, axis=<span class="number">2</span>)</span><br><span class="line">        R = X * <span class="variable language_">self</span>.transform_matrix[<span class="number">0</span>][<span class="number">0</span>] + Y * <span class="variable language_">self</span>.transform_matrix[<span class="number">0</span>][<span class="number">1</span>] + Z * <span class="variable language_">self</span>.transform_matrix[<span class="number">0</span>][<span class="number">2</span>]</span><br><span class="line">        G = X * <span class="variable language_">self</span>.transform_matrix[<span class="number">1</span>][<span class="number">0</span>] + Y * <span class="variable language_">self</span>.transform_matrix[<span class="number">1</span>][<span class="number">1</span>] + Z * <span class="variable language_">self</span>.transform_matrix[<span class="number">1</span>][<span class="number">2</span>]</span><br><span class="line">        B = X * <span class="variable language_">self</span>.transform_matrix[<span class="number">2</span>][<span class="number">0</span>] + Y * <span class="variable language_">self</span>.transform_matrix[<span class="number">2</span>][<span class="number">1</span>] + Z * <span class="variable language_">self</span>.transform_matrix[<span class="number">2</span>][<span class="number">2</span>]</span><br><span class="line">        <span class="keyword">if</span> BGR:</span><br><span class="line">            rgb_img = np.stack((B, G, R), axis=-<span class="number">1</span>)</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            rgb_img = np.stack((R, G, B), axis=-<span class="number">1</span>)</span><br><span class="line">        rgb_img = (rgb_img - np.<span class="built_in">min</span>(rgb_img)) / (np.<span class="built_in">max</span>(rgb_img) - np.<span class="built_in">min</span>(rgb_img))</span><br><span class="line">        <span class="keyword">if</span> gamma_correction:</span><br><span class="line">            rgb_img = <span class="variable language_">self</span>.gamma_correction(rgb_img)</span><br><span class="line">        <span class="keyword">return</span> rgb_img</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据txt波长信息生成对应的npy波长文件</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">envitxt2npy</span>(<span class="params">txt_path, npy_savepath</span>):</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(txt_path) <span class="keyword">as</span> f:</span><br><span class="line">        lines = f.readlines()[<span class="number">3</span>:]</span><br><span class="line">        wavelengths = [<span class="built_in">float</span>(re.findall(<span class="string">r&quot;\d+\.?\d*&quot;</span>, line)[<span class="number">0</span>]) <span class="keyword">for</span> line <span class="keyword">in</span> lines]</span><br><span class="line">    wavelengths = np.array(wavelengths)</span><br><span class="line">    np.save(os.path.join(npy_savepath, <span class="string">&quot;wavelengths_&quot;</span> + <span class="built_in">str</span>(<span class="built_in">len</span>(wavelengths)) + <span class="string">&quot;.npy&quot;</span>), wavelengths)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    envitxt2npy(<span class="string">&quot;envi_plot.txt&quot;</span>, <span class="string">&quot;.&quot;</span>)</span><br><span class="line">    wavelengths = np.load(<span class="string">&quot;wavelengths_128.npy&quot;</span>)</span><br><span class="line">    <span class="comment"># wavelengths_96 = wavelengths[31:223:2]</span></span><br><span class="line">    rgb_generator = GeneratorRGB(wavelengths)</span><br><span class="line"></span><br><span class="line">    rgb_generator.show_weights_curve()</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <h2 id="7-附录"><a href="#7-附录" class="headerlink" title="7. 附录"></a>7. 附录</h2><p>波段信息txt文件，一共128个波段:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br></pre></td><td class="code"><pre><span class="line">ENVI ASCII Plot File [*** *** 24 11:45:14 1919]</span><br><span class="line">Column 1: Wavelength</span><br><span class="line">Column 2: n_D Class #1~~2##255,0,0</span><br><span class="line">  371.700012   778.943339</span><br><span class="line">  376.100006   770.241712</span><br><span class="line">  380.500000   748.032550</span><br><span class="line">  385.000000   711.031947</span><br><span class="line">  389.399994   706.342978</span><br><span class="line">  393.899994   694.409283</span><br><span class="line">  398.299988   698.135021</span><br><span class="line">  402.799988   710.817360</span><br><span class="line">  407.299988   727.958409</span><br><span class="line">  411.799988   737.475588</span><br><span class="line">  416.299988   739.506932</span><br><span class="line">  420.700012   754.845690</span><br><span class="line">  425.200012   753.913201</span><br><span class="line">  429.799988   766.892706</span><br><span class="line">  434.299988   799.750452</span><br><span class="line">  438.799988   835.210970</span><br><span class="line">  443.299988   893.353225</span><br><span class="line">  447.899994   924.624473</span><br><span class="line">  452.399994   948.472574</span><br><span class="line">  457.000000   921.470766</span><br><span class="line">  461.500000   918.262809</span><br><span class="line">  466.100006   917.420735</span><br><span class="line">  470.700012   922.870404</span><br><span class="line">  475.299988   952.725136</span><br><span class="line">  479.899994   976.078360</span><br><span class="line">  484.399994  1012.474985</span><br><span class="line">  489.100006  1050.302592</span><br><span class="line">  493.700012  1181.345992</span><br><span class="line">  498.299988  1346.992164</span><br><span class="line">  502.899994  1583.062086</span><br><span class="line">  507.500000  1964.079566</span><br><span class="line">  512.200012  2337.871609</span><br><span class="line">  516.799988  2608.419530</span><br><span class="line">  521.500000  2934.751055</span><br><span class="line">  526.200012  3094.039783</span><br><span class="line">  530.799988  3225.940928</span><br><span class="line">  535.500000  3279.060880</span><br><span class="line">  540.200012  3196.213382</span><br><span class="line">  544.900024  3166.150090</span><br><span class="line">  549.599976  3102.237492</span><br><span class="line">  554.299988  3030.236890</span><br><span class="line">  559.000000  2949.843882</span><br><span class="line">  563.700012  2992.290536</span><br><span class="line">  568.500000  2944.970464</span><br><span class="line">  573.200012  2879.842676</span><br><span class="line">  577.900024  2709.165160</span><br><span class="line">  582.700012  2544.176612</span><br><span class="line">  587.400024  2243.330319</span><br><span class="line">  592.200012  2080.393008</span><br><span class="line">  597.000000  1939.819168</span><br><span class="line">  601.799988  1797.521398</span><br><span class="line">  606.500000  1670.897529</span><br><span class="line">  611.299988  1568.100663</span><br><span class="line">  616.099976  1483.772152</span><br><span class="line">  621.000000  1448.660639</span><br><span class="line">  625.799988  1376.030741</span><br><span class="line">  630.599976  1329.355636</span><br><span class="line">  635.400024  1293.602170</span><br><span class="line">  640.299988  1251.915009</span><br><span class="line">  645.099976  1221.805907</span><br><span class="line">  650.000000  1174.126582</span><br><span class="line">  654.799988  1124.404461</span><br><span class="line">  659.700012  1131.710066</span><br><span class="line">  664.599976  1119.727547</span><br><span class="line">  669.400024  1103.228451</span><br><span class="line">  674.299988  1090.617842</span><br><span class="line">  679.200012  1080.449066</span><br><span class="line">  684.099976  1026.330922</span><br><span class="line">  689.099976   993.049427</span><br><span class="line">  694.000000  1033.698614</span><br><span class="line">  698.900024  1022.889090</span><br><span class="line">  703.799988  1008.230862</span><br><span class="line">  708.799988   998.568415</span><br><span class="line">  713.700012   962.066305</span><br><span class="line">  718.700012   888.371308</span><br><span class="line">  723.599976   878.981314</span><br><span class="line">  728.599976   866.410488</span><br><span class="line">  733.599976   888.247137</span><br><span class="line">  738.599976   897.895118</span><br><span class="line">  743.599976   917.882459</span><br><span class="line">  748.599976   911.596745</span><br><span class="line">  753.599976   914.708258</span><br><span class="line">  758.599976   771.996986</span><br><span class="line">  763.599976   730.689572</span><br><span class="line">  768.599976   847.165160</span><br><span class="line">  773.700012   855.122363</span><br><span class="line">  778.700012   836.664858</span><br><span class="line">  783.799988   827.171790</span><br><span class="line">  788.799988   806.916817</span><br><span class="line">  793.900024   790.221820</span><br><span class="line">  798.900024   789.949367</span><br><span class="line">  804.000000   809.836649</span><br><span class="line">  809.099976   807.355033</span><br><span class="line">  814.200012   784.625075</span><br><span class="line">  819.299988   769.038577</span><br><span class="line">  824.400024   786.312839</span><br><span class="line">  829.500000   788.345389</span><br><span class="line">  834.700012   806.656420</span><br><span class="line">  839.799988   826.106088</span><br><span class="line">  844.900024   827.244123</span><br><span class="line">  850.099976   827.270645</span><br><span class="line">  855.200012   816.968053</span><br><span class="line">  860.400024   824.337553</span><br><span class="line">  865.500000   814.603978</span><br><span class="line">  870.700012   798.827004</span><br><span class="line">  875.900024   796.328511</span><br><span class="line">  881.099976   787.040386</span><br><span class="line">  886.299988   772.019289</span><br><span class="line">  891.500000   761.085594</span><br><span class="line">  896.700012   742.569620</span><br><span class="line">  901.900024   697.479204</span><br><span class="line">  907.099976   697.937312</span><br><span class="line">  912.400024   680.795660</span><br><span class="line">  917.599976   674.689572</span><br><span class="line">  922.900024   671.657625</span><br><span class="line">  928.099976   671.411694</span><br><span class="line">  933.400024   649.347197</span><br><span class="line">  938.700012   619.044605</span><br><span class="line">  943.900024   624.757083</span><br><span class="line">  949.200012   619.104882</span><br><span class="line">  954.500000   621.953586</span><br><span class="line">  959.799988   610.510549</span><br><span class="line">  965.099976   612.142857</span><br><span class="line">  970.400024   613.606992</span><br><span class="line">  975.700012   621.637734</span><br><span class="line">  981.099976   613.901145</span><br><span class="line">  986.400024   615.367691</span><br><span class="line">  991.700012   616.359253</span><br></pre></td></tr></table></figure>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">Author: </span><span class="post-copyright-info"><a href="mailto:undefined">kakaluoto</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">Link: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/">https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/">图像处理</a><a class="post-meta__tags" href="/tags/%E9%AB%98%E5%85%89%E8%B0%B1/">高光谱</a></div><div class="post_share"><div class="social-share" data-image="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="/libs/social-share/share.min.css" media="print" onload="this.media='all'"><script src="/libs/social-share/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2023/06/07/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9D%82%E8%AE%B0(%E4%B8%80)%E4%B9%8BJDBC/"><img class="prev-cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2022_06_01_10.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous Post</div><div class="prev_info">【数据库】数据库杂记(一)之JDBC</div></div></a></div><div class="next-post pull-right"><a href="/2023/05/11/TopK%E9%97%AE%E9%A2%98/"><img class="next-cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/20190510.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next Post</div><div class="next_info">【算法】Topk问题</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2020/05/03/MATLAB%E7%AE%80%E5%8D%95%E4%BA%BA%E8%84%B8%E6%A3%80%E6%B5%8B/" title="【图像处理】MATLAB简单人脸检测"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172019558.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2020-05-03</div><div class="title">【图像处理】MATLAB简单人脸检测</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comment</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">kakaluoto</div><div class="author-info__description"></div></div><div class="card-info-data"><div class="card-info-data-item is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">35</div></a></div><div class="card-info-data-item is-center"><a href="/tags/"><div class="headline">Tags</div><div class="length-num">33</div></a></div></div><a class="button--animated" id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Kakaluoto"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Catalog</span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F"><span class="toc-number">1.</span> <span class="toc-text">如何科学地利用高光谱图像合成对应的RGB图像?</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%89%8D%E8%A8%80"><span class="toc-number">1.1.</span> <span class="toc-text">1. 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E8%AE%A1%E7%AE%97%E8%89%B2%E5%8C%B9%E9%85%8D%E5%87%BD%E6%95%B0"><span class="toc-number">1.2.</span> <span class="toc-text">2. 计算色匹配函数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%89%B2%E5%8C%B9%E9%85%8D%E5%87%BD%E6%95%B0"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 什么是色匹配函数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%A0%B9%E6%8D%AE%E5%85%89%E8%B0%B1%E6%95%B0%E6%8D%AE%E8%AE%A1%E7%AE%97XYZ%E7%A9%BA%E9%97%B4%E5%80%BC"><span class="toc-number">1.3.</span> <span class="toc-text">3. 根据光谱数据计算XYZ空间值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%B0%86XYZ%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4%E5%8F%98%E6%8D%A2%E5%88%B0RGB%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4"><span class="toc-number">1.4.</span> <span class="toc-text">4. 将XYZ色彩空间变换到RGB色彩空间</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BC%BD%E9%A9%AC%E6%A0%A1%E6%AD%A3"><span class="toc-number">1.5.</span> <span class="toc-text">5. 伽马校正</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="toc-number">1.6.</span> <span class="toc-text">6. 代码实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E9%99%84%E5%BD%95"><span class="toc-number">1.7.</span> <span class="toc-text">7. 附录</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【06】【C++】C++继承、虚函数、接口(纯虚函数)"/></a><div class="content"><a class="title" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)">【06】【C++】C++继承、虚函数、接口(纯虚函数)</a><time datetime="2024-12-11T16:00:00.000Z" title="Created 2024-12-12 00:00:00">2024-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【05】【C++】C++析构函数"/></a><div class="content"><a class="title" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数">【05】【C++】C++析构函数</a><time datetime="2024-12-10T16:00:00.000Z" title="Created 2024-12-11 00:00:00">2024-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【04】【C++】C++中的枚举"/></a><div class="content"><a class="title" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举">【04】【C++】C++中的枚举</a><time datetime="2024-12-08T16:00:00.000Z" title="Created 2024-12-09 00:00:00">2024-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【03】【C++】C++中的静态"/></a><div class="content"><a class="title" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态">【03】【C++】C++中的静态</a><time datetime="2024-12-05T16:00:00.000Z" title="Created 2024-12-06 00:00:00">2024-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_10_19_6.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【02】【C++】C++类"/></a><div class="content"><a class="title" href="/2024/11/14/02_C++%E7%B1%BB/" title="【02】【C++】C++类">【02】【C++】C++类</a><time datetime="2024-11-13T16:00:00.000Z" title="Created 2024-11-14 00:00:00">2024-11-14</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><img src="https://count.getloli.com/get/@:kakaluoto?theme=rule34" alt=":rule34" /><div class="copyright">&copy;2020 - 2026 By kakaluoto</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><img src="https://s1.ax1x.com/2023/01/05/pSkLKAJ.png" style="width:18px;height:18px;margin-bottom:-3px" alt="MOE ICP">
-<a href="https://icp.gov.moe/?keyword=20220014" target="_blank">萌ICP备20220014号</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between single-column and double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll To Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back To Top"><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><div class="search-dialog__title" id="local-search-title">Local search</div><div id="local-input-panel"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="Search for Posts" type="text"/></div></div></div><hr/><div id="local-search-results"></div><span class="search-close-button"><i class="fas fa-times"></i></span></div><div id="search-mask"></div></div><div><script src="/js/jquery.min.js"></script><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/libs/instantpage/instantpage.min.js" type="module"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
-  window.MathJax = {
-    tex: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"]],
-      tags: 'ams'
-    },
-    chtml: {
-      scale: 1.2
-    },
-    options: {
-      renderActions: {
-        findScript: [10, doc => {
-          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
-            const display = !!node.type.match(/; *mode=display/)
-            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
-            const text = document.createTextNode('')
-            node.parentNode.replaceChild(text, node)
-            math.start = {node: text, delim: '', n: 0}
-            math.end = {node: text, delim: '', n: 0}
-            doc.math.push(math)
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io">kakaluoto</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/">https://kakaluoto.github.io/2023/05/19/%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/">图像处理</a><a class="post-meta__tags" href="/tags/%E9%AB%98%E5%85%89%E8%B0%B1/">高光谱</a></div><div class="post-share"><div class="social-share" data-image="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/8076.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="/libs/social-share/share.min.css" media="print" onload="this.media='all'"><script src="/libs/social-share/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2023/06/07/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9D%82%E8%AE%B0(%E4%B8%80)%E4%B9%8BJDBC/" title="【数据库】数据库杂记(一)之JDBC"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2022_06_01_10.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">【数据库】数据库杂记(一)之JDBC</div></div><div class="info-2"><div class="info-item-1">数据库杂记(一)之JDBC1. JDBC1.1 JDBC QuickStart使用JDBC操作数据库的步骤  注册驱动  1Class.forName(&quot;com.mysql.jdbc.Driver&quot;)  获取连接  1Connection conn = DriverManager.getConnection(url,username,password)  定义SQL语句  1String sql = &quot;update...&quot;;  获取执行SQL对象  1Statement stmt = conn.createStatement();  执行SQL  1stmt.executeUpdate(sql);  处理返回结果 释放资源  1.2 JDBC API1.2.1 DriverManage(驱动管理类)作用: 注册驱动  1234567//1. 注册驱动//在加载类的时候会调用静态方法 Class.forName(&quot;com.mysql.jdbc.Driver&quot;)// 向 DriverManager 注册给定驱动程序。新加载的...</div></div></div></a><a class="pagination-related" href="/2023/05/11/TopK%E9%97%AE%E9%A2%98/" title="【算法】Topk问题"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/20190510.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">【算法】Topk问题</div></div><div class="info-2"><div class="info-item-1">TopK问题参考文章： 快速排序的几种常见实现及其性能对比_Sunshine_top的博客-CSDN博客 排序——快速排序（Quick sort）_努力的老周的博客-CSDN博客 面试官最喜爱的TopK问题算法详解 - 知乎 (zhihu.com) 拜托，面试别再问我TopK了！！！架构师之路的博客-CSDN博客 215. 数组中的第K个最大元素 - 力扣（Leetcode） 问题描述： 从arr[1, n]这n个数中，找出最大的k个数，这就是经典的TopK问题。 栗子： 从arr[1, 12]={5,3,7,1,8,2,9,4,7,2,6,6} 这n=12个数中，找出最大的k=5个。 1. 排序 排序是最容易想到的方法，将n个数排序之后，取出最大的k个，即为所得。 伪代码： 12sort(arr, 1, n);return arr[1, k]; 时间复杂度：O(n*lg(n)) 分析：明明只需要TopK，却将全局都排序了，这也是这个方法复杂度非常高的原因。那能不能不全局排序，而只局部排序呢？这就引出了第二个优化方法。 2. 局部排序不再全局排序，只对最大的k个排序。  冒泡是一...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2020/05/03/MATLAB%E7%AE%80%E5%8D%95%E4%BA%BA%E8%84%B8%E6%A3%80%E6%B5%8B/" title="【图像处理】MATLAB简单人脸检测"><img class="cover" src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212172019558.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-05-03</div><div class="info-item-2">【图像处理】MATLAB简单人脸检测</div></div><div class="info-2"><div class="info-item-1">1.人脸检测原理框图 整体思路是寻找图片中最大的连通域，将其认定为人脸。 第一个环节均值滤波，是为了减弱图像的相关细节部分，以免毛刺影响后期连通域的形成，二值化方便形态学处理，减少运算量。考虑到人脸有黑人和白人黄种人，黑人肤色较深，在二值化之后面部区域不容易形成较大的连通域，如果采取形态学边界提取的办法，就可以避免这个问题，形态学边界提取，只要结构元素够大，也可以形成较大的封闭连通域。 然后就是纵向闭合操作，这一步我选择采用竖向长条状的结构元素进行闭合运算，因为人的脸部和颈部以及头发和衣物等等都是纵向分布的，在进行形态学边界提取的时候，容易将这些靠近的成分割裂开来，这对连通域的判断极为不利，所以用竖向长条状的结构元素在在纵向进行闭合运算，将脸部上下部的区域重新连接起来。 紧接着我又用横向长条状结构元素进行横向腐蚀运算，这是因为，人的头部以下的身体部分存在有大量连通域的时候，容易对最大连通域的判决产生干扰，又因为下半部分，多半呈纵向分布，通过横向腐蚀可以将这些大块的连通域割裂开来，但是要注意的是，割裂程度不应太大，否则会使得上一步闭合操作丧失意义。 接着，由于背景杂物等因素，同样也...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/202212171726052.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">kakaluoto</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Kakaluoto"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E7%A7%91%E5%AD%A6%E5%9C%B0%E5%88%A9%E7%94%A8%E9%AB%98%E5%85%89%E8%B0%B1%E5%9B%BE%E5%83%8F%E5%90%88%E6%88%90%E5%AF%B9%E5%BA%94%E7%9A%84RGB%E5%9B%BE%E5%83%8F"><span class="toc-number">1.</span> <span class="toc-text">如何科学地利用高光谱图像合成对应的RGB图像?</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%89%8D%E8%A8%80"><span class="toc-number">1.1.</span> <span class="toc-text">1. 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E8%AE%A1%E7%AE%97%E8%89%B2%E5%8C%B9%E9%85%8D%E5%87%BD%E6%95%B0"><span class="toc-number">1.2.</span> <span class="toc-text">2. 计算色匹配函数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%89%B2%E5%8C%B9%E9%85%8D%E5%87%BD%E6%95%B0"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 什么是色匹配函数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%A0%B9%E6%8D%AE%E5%85%89%E8%B0%B1%E6%95%B0%E6%8D%AE%E8%AE%A1%E7%AE%97XYZ%E7%A9%BA%E9%97%B4%E5%80%BC"><span class="toc-number">1.3.</span> <span class="toc-text">3. 根据光谱数据计算XYZ空间值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%B0%86XYZ%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4%E5%8F%98%E6%8D%A2%E5%88%B0RGB%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4"><span class="toc-number">1.4.</span> <span class="toc-text">4. 将XYZ色彩空间变换到RGB色彩空间</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BC%BD%E9%A9%AC%E6%A0%A1%E6%AD%A3"><span class="toc-number">1.5.</span> <span class="toc-text">5. 伽马校正</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="toc-number">1.6.</span> <span class="toc-text">6. 代码实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E9%99%84%E5%BD%95"><span class="toc-number">1.7.</span> <span class="toc-text">7. 附录</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录"><img src="/libs/extsrc/default.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【博客】Hexo 8 + Butterfly 5 升级记录"/></a><div class="content"><a class="title" href="/2026/12/02/Hexo8%E4%B8%8EButterfly5%E5%8D%87%E7%BA%A7%E8%AE%B0%E5%BD%95/" title="【博客】Hexo 8 + Butterfly 5 升级记录">【博客】Hexo 8 + Butterfly 5 升级记录</a><time datetime="2026-12-01T16:00:00.000Z" title="Created 2026-12-02 00:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_12_09_8.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【06】【C++】C++继承、虚函数、接口(纯虚函数)"/></a><div class="content"><a class="title" href="/2024/12/12/06_C++%E7%BB%A7%E6%89%BF_%E8%99%9A%E5%87%BD%E6%95%B0_%E7%BA%AF%E8%99%9A%E5%87%BD%E6%95%B0/" title="【06】【C++】C++继承、虚函数、接口(纯虚函数)">【06】【C++】C++继承、虚函数、接口(纯虚函数)</a><time datetime="2024-12-11T16:00:00.000Z" title="Created 2024-12-12 00:00:00">2024-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2020_10_22_1%20%283%29.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【05】【C++】C++析构函数"/></a><div class="content"><a class="title" href="/2024/12/11/05_C++%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0/" title="【05】【C++】C++析构函数">【05】【C++】C++析构函数</a><time datetime="2024-12-10T16:00:00.000Z" title="Created 2024-12-11 00:00:00">2024-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2021_02_14_3.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【04】【C++】C++中的枚举"/></a><div class="content"><a class="title" href="/2024/12/09/04_C++%E4%B8%AD%E7%9A%84%E6%9E%9A%E4%B8%BE/" title="【04】【C++】C++中的枚举">【04】【C++】C++中的枚举</a><time datetime="2024-12-08T16:00:00.000Z" title="Created 2024-12-09 00:00:00">2024-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态"><img src="https://kakaluoto-hexo-blog.oss-cn-guangzhou.aliyuncs.com/img/2023_12_05_1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="【03】【C++】C++中的静态"/></a><div class="content"><a class="title" href="/2024/12/06/03_C++%E4%B8%AD%E7%9A%84%E9%9D%99%E6%80%81/" title="【03】【C++】C++中的静态">【03】【C++】C++中的静态</a><time datetime="2024-12-05T16:00:00.000Z" title="Created 2024-12-06 00:00:00">2024-12-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><img src="https://count.getloli.com/get/@:kakaluoto?theme=rule34" alt="visitor counter" style="display:block;margin:0 auto .6em;" onerror="this.style.display='none'" /><span class="copyright">&copy;&nbsp;2020 - 2026 By kakaluoto</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><img src="https://s1.ax1x.com/2023/01/05/pSkLKAJ.png" style="width:18px;height:18px;margin-bottom:-3px" alt="MOE ICP">
+<a href="https://icp.gov.moe/?keyword=20220014" target="_blank">萌ICP备20220014号</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="/libs/fancybox/fancybox.umd.js"></script><script src="/libs/instantpage/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
           }
-        }, ''],
-        insertScript: [200, () => {
-          document.querySelectorAll('mjx-container:not\([display]\)').forEach(node => {
-            const target = node.parentNode
-            if (target.nodeName.toLowerCase() === 'li') {
-              target.parentNode.classList.add('has-jax')
-            } else {
-              target.classList.add('has-jax')
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
             }
-          });
-        }, '', false]
+          },
+        }
       }
+
+      const script = document.createElement('script')
+      script.src = '/libs/mathjax/tex-mml-chtml.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
     }
   }
-  
-  const script = document.createElement('script')
-  script.src = '/libs/mathjax/es5/tex-mml-chtml.js'
-  script.id = 'MathJax-script'
-  script.async = true
-  document.head.appendChild(script)
-} else {
-  MathJax.startup.document.state(0)
-  MathJax.texReset()
-  MathJax.typeset()
-}</script><script>function loadValine () {
-  function initValine () {
-    const valine = new Valine(Object.assign({
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  if (window.pjax) loadMathjax()
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+  else loadMathjax()
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"pageSize":10,"lang":"en","placeholder":"Please leave your footprints","meta":["nick","mail","link"],"recordIP":false,"enableQQ":false,"requiredFields":["nick","mail"]}
+
+  const initValine = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyValine = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const valineConfig = {
       el: '#vcomment',
       appId: 'VV8NE4j4SUD2gK92gRMlO6VD-gzGzoHsz',
       appKey: 'vxvwE6rJ0XETwlNkTzBoOkSU',
-      placeholder: 'Please leave your footprints',
       avatar: 'monsterid',
-      meta: 'nick,mail,link'.split(','),
-      pageSize: '10',
-      lang: 'en',
-      recordIP: false,
       serverURLs: '',
-      emojiCDN: '',
       emojiMaps: "",
-      enableQQ: false,
-      path: window.location.pathname,
-      requiredFields: ["nick,mail"],
-      visitor: false
-    }, null))
+      visitor: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || window.location.pathname
+    }
+
+    new Valine(valineConfig)
   }
 
-  if (typeof Valine === 'function') initValine() 
-  else getScript('/libs/valine/Valine.min.js').then(initValine)
-}
-
-if ('Valine' === 'Valine' || !false) {
-  if (false) btf.loadComment(document.getElementById('vcomment'),loadValine)
-  else setTimeout(loadValine, 0)
-} else {
-  function loadOtherComment () {
-    loadValine()
-  }
-}</script></div><script src="/js/szgotop.js"></script><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"> </div><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script>window.meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><script>(function () {
-  var apis = [
-    'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r',
-    'https://meting.mikus.ink/api?server=:server&type=:type&id=:id&r=:r',
-    'https://meting.elysium-stack.cn/api?server=:server&type=:type&id=:id&r=:r'
-  ];
-  var index = 0;
-
-  function hasPlayer () {
-    var el = document.querySelector('.aplayer');
-    return !!(el && el.querySelector('.aplayer-body'));
-  }
-
-  function retry () {
-    if (hasPlayer() || index >= apis.length - 1) return;
-    index += 1;
-    window.meting_api = apis[index];
-    if (typeof window.loadMeting === 'function') window.loadMeting();
-  }
-
-  window.addEventListener('load', function () { setTimeout(retry, 5000); });
-  setTimeout(retry, 15000);
-})();</script><script src="/libs/pjax/pjax.min.js"></script><script>let pjaxSelectors = [
-  'title',
-  '#config-diff',
-  '#body-wrap',
-  '#rightside-config-hide',
-  '#rightside-config-show',
-  '.js-pjax'
-]
-
-if (false) {
-  pjaxSelectors.unshift('meta[property="og:image"]', 'meta[property="og:title"]', 'meta[property="og:url"]')
-}
-
-var pjax = new Pjax({
-  elements: 'a:not([target="_blank"]):not([href="/about/"])',
-  selectors: pjaxSelectors,
-  cacheBust: false,
-  analytics: false,
-  scrollRestoration: false
-})
-
-document.addEventListener('pjax:send', function () {
-
-  // removeEventListener scroll 
-  window.removeEventListener('scroll', window.tocScrollFn)
-  window.removeEventListener('scroll', scrollCollect)
-
-  typeof preloader === 'object' && preloader.initLoading()
-  
-  if (window.aplayers) {
-    for (let i = 0; i < window.aplayers.length; i++) {
-      if (!window.aplayers[i].options.fixed) {
-        window.aplayers[i].destroy()
-      }
+  const loadValine = async (el, path) => {
+    if (typeof Valine === 'function') {
+      initValine(el, path)
+    } else {
+      await btf.getScript('/libs/valine/Valine.min.js')
+      initValine(el, path)
     }
   }
 
-  typeof typed === 'object' && typed.destroy()
+  if (isShuoshuo) {
+    'Valine' === 'Valine'
+      ? window.shuoshuoComment = { loadComment: loadValine }
+      : window.loadOtherComment = loadValine
+    return
+  }
 
-  //reset readmode
-  const $bodyClassList = document.body.classList
-  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+  if ('Valine' === 'Valine' || !false) {
+    if (false) btf.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script></div><div class="back-to-top cd-top faa-float animated cd-is-visible" style="top:-900px;"></div><script src="/js/szgotop.js" defer></script><div class="aplayer no-destroy" data-id="498105854" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-preload="none" data-lrcType="0"></div><link rel="stylesheet" href="/libs/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="/js/meting-fallback.js" defer></script><script src="/libs/aplayer/APlayer.min.js" defer></script><script src="/libs/meting/Meting.min.js" defer></script><canvas class="fireworks" mobile="false"></canvas><script src="/libs/extsrc/fireworks.min.js" defer="defer"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/libs/extsrc/canvas-fluttering-ribbon.min.js"></script><script src="/libs/pjax/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
-})
-
-document.addEventListener('pjax:complete', function () {
-  window.refreshFn()
-
-  document.querySelectorAll('script[data-pjax]').forEach(item => {
-    const newScript = document.createElement('script')
-    const content = item.text || item.textContent || item.innerHTML || ""
-    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-    newScript.appendChild(document.createTextNode(content))
-    item.parentNode.replaceChild(newScript, item)
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/about/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
   })
 
-  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
-
-  typeof chatBtnFn === 'function' && chatBtnFn()
-  typeof panguInit === 'function' && panguInit()
-
-  // google analytics
-  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
-
-  // baidu analytics
-  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
-
-  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
-
-  // Analytics
-  if (false) {
-    MtaH5.pgv()
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
   }
 
-  // prismjs
-  typeof Prism === 'object' && Prism.highlightAll()
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
 
-  typeof preloader === 'object' && preloader.endLoading()
-})
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
 
-document.addEventListener('pjax:error', (e) => {
-  if (e.request.status === 404) {
-    pjax.loadUrl('/404.html')
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="/libs/busuanzi/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_clock_anzhiyu_injector_config(){
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/libs/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock_anzhiyu')
+    if(parent_div_git) {
+      parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
   }
-})</script><script async data-pjax src="/libs/busuanzi/busuanzi.pure.mini.js"></script></div><script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05';s.onload=function(){L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hibiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false})};document.body.appendChild(s)});</script></body></html>
+  var elist = 'null'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var qweather_key = 'b16a1fa0e63c46a4b8f28abfb06ae3fe';
+  var gaud_map_key = 'e2b04289e870b005374ee030148d64fd&s=rsv3';
+  var baidu_ak_key = 'undefined';
+  var flag = 0;
+  var clock_rectangle = '112.982279,28.19409';
+  var clock_default_rectangle_enable = 'false';
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_anzhiyu_injector_config();
+  }
+  </script><script src="https://widget.qweather.net/simple/static/js/he-simple-common.js?v=2.0"></script><script data-pjax src="/libs/clock/clock.min.js"></script><!-- hexo injector body_end end --><script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05';s.onload=function(){L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hibiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false})};document.body.appendChild(s)});</script></body></html>
