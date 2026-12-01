@@ -1,0 +1,86 @@
+/* ===========================================================================
+ * 布局宽度：加宽内容区 + 侧栏，提升单屏信息密度
+ *
+ * Butterfly 5.7.2 的原始数值（themes/Butterfly/source/css/_page/common.styl）：
+ *   .layout                    max-width: 1200px   总宽
+ *   .layout > div:first-child  width: 74%          主栏
+ *   #aside-content             width: 26%          侧栏
+ *   .layout.hide-aside         max-width: 1000px   单栏模式
+ *   #page-header #post-info > *                     max-width: 1200px
+ *   #footer .footer-flex                            max-width: 1200px
+ *
+ * 本版取值：总宽 +15%（1200 -> 1380），主栏/侧栏 75:25。
+ * 横向内边距从 40px 收到 36px，把宽度让给文字而不是留白。
+ *
+ * 本文件在 inject.head 里加载，位于主题 css/index.css 之后，
+ * 同优先级下会覆盖主题规则，不需要 !important。
+ * ======================================================================== */
+
+/* 1. 总宽 1200 -> 1380（+15%）
+      主题里就是 .layout 单类选择器，这里同优先级 + 更靠后，直接覆盖 */
+.layout {
+  max-width: 1380px;
+}
+
+/* 2. 顶栏标题、页脚跟总宽对齐，否则内容加宽后这三个块会显得被"卡"在中间 */
+#page-header #post-info > * {
+  max-width: 1380px;
+}
+
+/* 页脚这条主题里编译成 #footer .footer-flex（带 id），
+   所以这里也必须带上 #footer，单写 .footer-flex 优先级不够 */
+#footer .footer-flex {
+  max-width: 1380px;
+}
+
+/* 3. 单栏模式（点右下角隐藏侧栏）1000 -> 1150（同样 +15%）
+      主题里是 .layout.hide-aside，优先级高于 .layout，必须单独覆盖 */
+.layout.hide-aside {
+  max-width: 1150px;
+}
+
+/* 4. 主栏/侧栏 74:26 -> 75:25
+      1380 下：主栏 1035px、侧栏 345px（原比例是 1021 / 359）。
+      正文净宽 = 1035 - 36*2 = 963px，约 60 个汉字/行。 */
+@media screen and (min-width: 900px) {
+  .layout > div:first-child {
+    width: 75%;
+  }
+
+  #aside-content {
+    width: 25%;
+  }
+}
+
+/* 5. 卡片内边距横向略收（50px 40px -> 40px 36px）
+      横向少 8px 留白，纵向少 10px，同样的卡片高度能多放一行字 */
+.layout > div:first-child:not(.nc) {
+  padding: 40px 36px;
+}
+
+/* 6. 超宽屏继续放大，别把 2K/4K 用户锁死在 1380
+      主题原本在 >2000px 时用 60%/70% 的比例值，这里改成固定的阶梯值 */
+@media screen and (min-width: 2000px) {
+  .layout {
+    max-width: 1560px;
+  }
+
+  #page-header #post-info > * {
+    max-width: 1560px;
+  }
+
+  #footer .footer-flex {
+    max-width: 1560px;
+  }
+
+  .layout.hide-aside {
+    max-width: 1300px;
+  }
+}
+
+/* 7. 窄屏保持原样：900px 以下主题本来就是单栏，不要动 */
+@media screen and (max-width: 900px) {
+  .layout {
+    max-width: 100%;
+  }
+}
